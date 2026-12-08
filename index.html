@@ -222,6 +222,38 @@
 
     .material-symbols-rounded { font-size: 22px; vertical-align: middle; user-select: none; }
 
+    /* LOCK OVERLAY */
+    .lock-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    }
+    .lock-card {
+      width: 100%; max-width: 360px;
+      background: var(--surface); border: 1px solid var(--outline);
+      border-radius: var(--radius-xl); padding: 28px 22px;
+      text-align: center; display: flex; flex-direction: column; gap: 12px;
+    }
+    .lock-badge-icon {
+      width: 52px; height: 52px; margin: 0 auto 2px; border-radius: 16px;
+      background: var(--primary-container); color: var(--on-primary-container);
+      display: grid; place-items: center;
+    }
+    .lock-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--primary); font-weight: 800;
+    }
+    .lock-title { font-size: 1.2rem; font-weight: 800; }
+    .lock-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .lock-input {
+      width: 100%; padding: 13px 14px; border-radius: var(--radius-md);
+      border: 1px solid var(--outline); background: var(--surface-container);
+      color: var(--text); font-size: 1rem; text-align: center; outline: none;
+    }
+    .lock-input:focus { border-color: var(--primary); }
+    .lock-err { min-height: 18px; font-size: 0.78rem; font-weight: 700; color: #EF9A9A; }
+
     header {
       position: sticky; top: 0; z-index: 30;
       background: var(--bg);
@@ -443,23 +475,24 @@
 </head>
 <body data-profile-accent="rose" data-theme="oled">
 
-  <div id="lockScreen" style="position:fixed;inset:0;z-index:9999;background:var(--bg, #000000);display:flex;align-items:center;justify-content:center;padding:24px;">
-    <div style="width:100%;max-width:340px;background:var(--surface, #121212);border:1px solid var(--primary, #8F4E00);border-radius:24px;padding:26px 20px;text-align:center;color:var(--text, #FFFFFF);">
-      <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--primary, #8F4E00);font-weight:700;margin-bottom:6px;">
-        Accesso Riservato
+  <!-- SCHERMATA DI BLOCCO LOCALE PER DISPOSITIVO -->
+  <div id="lockScreen" class="lock-overlay">
+    <div class="lock-card">
+      <div class="lock-badge-icon">
+        <span class="material-symbols-rounded" style="font-size:28px;">lock</span>
       </div>
-      <div style="font-size:18px;font-weight:700;margin-bottom:6px;">Regalo Perfetto</div>
-      <div style="font-size:12px;color:var(--text-muted, #9AA4AE);margin-bottom:16px;">Inserisci il PIN o la password</div>
+      <div class="lock-eyebrow" id="lockEyebrow">Accesso Riservato</div>
+      <div class="lock-title" id="lockTitle">Regalo Perfetto</div>
+      <div class="lock-sub" id="lockSubtitle">Inserisci il PIN o la password di questo dispositivo</div>
 
-      <input id="lockPassInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Password / PIN"
-        style="width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid var(--primary, #8F4E00);background:var(--bg, #000000);color:var(--text, #FFFFFF);font-size:16px;text-align:center;outline:none;margin-bottom:12px;" />
+      <input id="lockPassInput" class="lock-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN o Password" />
+      <input id="lockPassConfirmInput" class="lock-input" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Conferma PIN o Password" style="display:none;" />
 
-      <button id="lockUnlockBtn" type="button"
-        style="width:100%;padding:12px 16px;border-radius:999px;border:none;background:var(--primary, #8F4E00);color:var(--on-primary, #FFFFFF);font-size:14px;font-weight:700;cursor:pointer;">
-        Sblocca
+      <button id="lockUnlockBtn" class="btn btn-primary" type="button" style="width:100%;">
+        <span id="lockBtnLabel">Sblocca</span>
       </button>
 
-      <div id="lockErrorMsg" style="min-height:18px;margin-top:10px;font-size:12px;color:var(--primary, #8F4E00);"></div>
+      <div id="lockErrorMsg" class="lock-err"></div>
     </div>
   </div>
 
@@ -478,6 +511,9 @@
           </div>
         </div>
         <div class="header-actions">
+          <button class="icon-btn" id="lockNowBtn" aria-label="Blocca app" title="Blocca app ora">
+            <span class="material-symbols-rounded">lock</span>
+          </button>
           <button class="icon-btn" id="quickSyncBtn" aria-label="Sincronizza ora" title="Sincronizza liste condivise">
             <span class="material-symbols-rounded">sync</span>
           </button>
@@ -511,7 +547,7 @@
             <span class="material-symbols-rounded">auto_awesome</span>
             <span>Consulente Regali IA</span>
           </div>
-          <span class="pill-badge" id="activeEngineBadge">Auto: Gemini → Groq</span>
+          <span class="pill-badge" id="activeEngineBadge">Gemini → Groq</span>
         </div>
         <p class="item-sub" id="aiContextInfo">
           Analizza personalità, passioni, oggetti già posseduti e storico regali.
@@ -841,6 +877,35 @@
         </div>
       </div>
 
+      <!-- Sicurezza Locale Dispositivo -->
+      <div class="card" style="padding: 14px; gap: 10px; background: var(--surface-container);">
+        <div class="card-header" style="padding:0;">
+          <div class="card-title" style="font-size: 0.9rem;">
+            <span class="material-symbols-rounded">shield_lock</span>
+            <span>PIN / Password Questo Dispositivo</span>
+          </div>
+          <span class="pill-badge" id="devicePinStatusBadge">Attivo</span>
+        </div>
+        <p class="item-sub">Salvato solo su questo smartphone: ognuno può impostare il proprio PIN personale.</p>
+        <div class="row-2">
+          <input type="password" id="newDevicePinInput" inputmode="numeric" placeholder="Nuovo PIN o password..." />
+          <button class="btn btn-tonal btn-sm" id="updateDevicePinBtn" type="button">
+            <span class="material-symbols-rounded" style="font-size:16px;">key</span>
+            <span>Imposta / Cambia PIN</span>
+          </button>
+        </div>
+        <div class="row-2">
+          <button class="btn btn-outline btn-sm" id="lockAppFromSettingsBtn" type="button">
+            <span class="material-symbols-rounded" style="font-size:16px;">lock</span>
+            <span>Blocca Subito</span>
+          </button>
+          <button class="btn btn-danger btn-sm" id="disableDevicePinBtn" type="button">
+            <span class="material-symbols-rounded" style="font-size:16px;">lock_open</span>
+            <span>Disattiva PIN</span>
+          </button>
+        </div>
+      </div>
+
       <p class="item-sub">
         Selezione automatica: usa <strong>Gemini</strong> come principale e passa in automatico a <strong>Groq</strong> se Gemini non risponde. Se nessuna chiave è impostata o entrambe falliscono, usa il motore locale.
       </p>
@@ -947,13 +1012,17 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
       });
     }
 
     const STORAGE_KEY = 'regalo_perfetto_data_v4';
     const LEGACY_STORAGE_KEY = 'regalo_perfetto_data_v3';
     const SETTINGS_KEY = 'regalo_perfetto_settings_v3';
+    const DEVICE_PIN_HASH_KEY = 'rp_device_pin_hash_v1';
+    const DEVICE_PIN_DISABLED_KEY = 'rp_device_pin_disabled_v1';
 
     function makeProfile({
       id,
@@ -1399,944 +1468,4 @@
             msg.includes('no longer available') ||
             msg.includes('NOT_FOUND') ||
             msg.includes('503') ||
-            msg.includes('high demand') ||
-            msg.includes('UNAVAILABLE') ||
-            msg.includes('429')
-          ) {
-            await new Promise(r => setTimeout(r, 350));
-            continue;
-          }
-          throw err;
-        }
-      }
-      throw lastErr || new Error('Nessun modello Gemini disponibile');
-    }
-
-    async function resolveGroqModel(key, preferredModel) {
-      if (preferredModel && preferredModel !== 'auto') return preferredModel;
-      const res = await fetch('https://api.groq.com/openai/v1/models', {
-        headers: { 'Authorization': `Bearer ${key}` }
-      });
-      if (!res.ok) {
-        let detail = `HTTP ${res.status}`;
-        try { const j = await res.json(); if (j.error?.message) detail += `: ${j.error.message}`; } catch {}
-        throw new Error(detail);
-      }
-      const data = await res.json();
-      const ids = (data.data || []).map(m => m.id);
-      const priority = [
-        'llama-3.3-70b-versatile',
-        'meta-llama/llama-4-scout-17b-16e-instruct',
-        'llama-3.1-8b-instant',
-        'openai/gpt-oss-20b'
-      ];
-      for (const p of priority) {
-        if (ids.includes(p)) return p;
-      }
-      const anyChat = ids.find(id => !id.includes('whisper') && !id.includes('guard') && !id.includes('tts'));
-      if (anyChat) return anyChat;
-      throw new Error('Nessun modello chat attivo su Groq per questa chiave');
-    }
-
-    async function callGroqApi(key, preferredModel, promptText, temp = 0.85) {
-      const model = await resolveGroqModel(key, preferredModel);
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${key}`
-        },
-        body: JSON.stringify({
-          model,
-          messages: [{ role: 'user', content: promptText }],
-          temperature: temp
-        })
-      });
-      if (!res.ok) {
-        let detail = `HTTP ${res.status}`;
-        try { const j = await res.json(); if (j.error?.message) detail += `: ${j.error.message}`; } catch {}
-        throw new Error(detail);
-      }
-      const data = await res.json();
-      const text = data.choices?.[0]?.message?.content || '';
-      return { text, modelUsed: model };
-    }
-
-    function parseIdeasJson(rawText) {
-      const cleaned = String(rawText || '').replace(/```json|```/g, '').trim();
-      const match = cleaned.match(/\[[\s\S]*\]/);
-      const parsed = JSON.parse(match ? match[0] : cleaned);
-      if (!Array.isArray(parsed) || parsed.length === 0) {
-        throw new Error('Risposta IA non valida');
-      }
-      return parsed;
-    }
-
-    document.getElementById('testGeminiBtn').addEventListener('click', async () => {
-      const key = document.getElementById('geminiKeyInput').value.trim();
-      if (!key) {
-        setTestBadge('geminiTestResult', false, 'Inserisci prima una API Key Gemini');
-        return;
-      }
-      setTestBadge('geminiTestResult', true, 'Verifica modelli e connessione in corso...');
-      try {
-        await callGeminiApi(key, 'auto', 'Rispondi solo OK', 0.2, false);
-        setTestBadge('geminiTestResult', true, 'API Gemini funzionante! Premi Salva impostazioni.');
-      } catch (e) {
-        setTestBadge('geminiTestResult', false, `Errore Gemini: ${e.message}`);
-      }
-    });
-
-    document.getElementById('testGroqBtn').addEventListener('click', async () => {
-      const key = document.getElementById('groqKeyInput').value.trim();
-      if (!key) {
-        setTestBadge('groqTestResult', false, 'Inserisci prima una API Key Groq (inizia con gsk_...).');
-        return;
-      }
-      if (!key.startsWith('gsk_')) {
-        setTestBadge('groqTestResult', false, 'Attenzione: una chiave Groq Console inizia con "gsk_...".');
-        return;
-      }
-      setTestBadge('groqTestResult', true, 'Verifica modelli e connessione in corso...');
-      try {
-        await callGroqApi(key, 'auto', 'Rispondi solo OK', 0.2);
-        setTestBadge('groqTestResult', true, 'API Groq funzionante! Premi Salva impostazioni.');
-      } catch (e) {
-        setTestBadge('groqTestResult', false, `Errore Groq: ${e.message}`);
-      }
-    });
-
-    document.getElementById('testJsonbinBtn').addEventListener('click', async () => {
-      const binId = document.getElementById('jsonbinIdInput').value.trim();
-      const key = document.getElementById('jsonbinKeyInput').value.trim();
-      if (!binId || !key) {
-        setTestBadge('jsonbinTestResult', false, 'Inserisci sia Bin ID che X-Master-Key.');
-        return;
-      }
-      setTestBadge('jsonbinTestResult', true, 'Verifica Bin in corso...');
-      try {
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`, {
-          headers: { 'X-Master-Key': key }
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        setTestBadge('jsonbinTestResult', true, 'Bin raggiungibile e chiave valida!');
-      } catch (e) {
-        setTestBadge('jsonbinTestResult', false, `Errore Bin (${e.message}). Controlla ID e Master Key.`);
-      }
-    });
-
-    function renderProfileBar() {
-      const bar = document.getElementById('profileBar');
-      bar.innerHTML = '';
-      const activeId = getCurrentProfile().id;
-
-      appData.profiles.forEach(p => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `profile-btn ${p.id === activeId ? 'active' : ''}`;
-        btn.dataset.profileId = p.id;
-        const syncIcon = p.sharedWithPartner ? 'cloud_done' : 'lock';
-        btn.innerHTML = `
-          <span class="material-symbols-rounded">${escapeHtml(p.icon || 'person')}</span>
-          <span>${escapeHtml(p.name)}</span>
-          <span class="material-symbols-rounded sync-mini" title="${p.sharedWithPartner ? 'Sincronizzato su JSONBin' : 'Privato su questo dispositivo'}">${syncIcon}</span>
-        `;
-        btn.addEventListener('click', () => {
-          if (appData.activeProfileId !== p.id) {
-            appData.activeProfileId = p.id;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-            clearAiSessionState();
-            renderProfile();
-          }
-        });
-        bar.appendChild(btn);
-      });
-
-      const addBtn = document.createElement('button');
-      addBtn.type = 'button';
-      addBtn.className = 'add-profile-btn';
-      addBtn.id = 'openAddPersonBtn';
-      addBtn.title = 'Aggiungi persona';
-      addBtn.setAttribute('aria-label', 'Aggiungi persona');
-      addBtn.innerHTML = `<span class="material-symbols-rounded">add</span>`;
-      addBtn.addEventListener('click', () => openPersonModal(null));
-      bar.appendChild(addBtn);
-    }
-
-    function clearAiSessionState() {
-      document.getElementById('aiResultsContainer').innerHTML = '';
-      document.getElementById('aiMoreActionsRow').style.display = 'none';
-      sessionProposedTitles = [];
-      batchCounter = 0;
-    }
-
-    function renderProfile() {
-      const p = getCurrentProfile();
-      applySkin(appSettings.skin);
-      renderProfileBar();
-
-      const ageText = computeAgeFromDate(p.birthDate);
-      document.getElementById('headerSubtitle').textContent = ageText
-        ? `Profilo attivo: ${p.name} (${ageText})`
-        : `Profilo attivo: ${p.name}`;
-
-      document.getElementById('aiContextInfo').textContent = ageText
-        ? `Analizza personalità, fase (${ageText}), wish list, oggetti già posseduti e storico regali per ${p.name}.`
-        : `Analizza personalità, wish list, oggetti già posseduti e storico regali per ${p.name}.`;
-
-      document.getElementById('personalityTitle').textContent = `Personalità & Stile di ${p.name}`;
-      document.getElementById('personalityModeBadge').textContent = ageText
-        ? `Dinamico • ${ageText}`
-        : (p.sharedWithPartner ? 'Condiviso ☁️' : 'Privato 🔒');
-
-      const syncPill = document.getElementById('toggleProfileShareBtn');
-      const syncIcon = document.getElementById('profileSyncIcon');
-      const syncLabel = document.getElementById('profileSyncLabel');
-      syncPill.classList.toggle('shared', Boolean(p.sharedWithPartner));
-      syncIcon.textContent = p.sharedWithPartner ? 'cloud_done' : 'lock';
-      syncLabel.textContent = p.sharedWithPartner
-        ? 'Condiviso (JSONBin)'
-        : 'Privato (solo dispositivo)';
-
-      const ageBox = document.getElementById('ageInfoBox');
-      const evoField = document.getElementById('evolutionField');
-      if (ageText) {
-        ageBox.style.display = 'block';
-        evoField.style.display = 'flex';
-        document.getElementById('computedAgeText').textContent = `Età calcolata oggi: ${ageText}`;
-        document.getElementById('birthDateSub').textContent = `Nato/a il ${formatDateIt(p.birthDate)} • L'agente adatta i consigli alla fase attuale.`;
-        document.getElementById('evolutionPhase').value = p.evolution || '';
-      } else {
-        ageBox.style.display = 'none';
-        evoField.style.display = p.evolution ? 'flex' : 'none';
-        if (p.evolution) document.getElementById('evolutionPhase').value = p.evolution;
-      }
-      document.getElementById('personalityTraits').value = p.traits || '';
-
-      const immList = document.getElementById('imminentiList');
-      immList.innerHTML = '';
-      document.getElementById('imminentiCount').textContent = p.imminenti.length;
-      p.imminenti.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'item-row';
-        div.innerHTML = `
-          <div class="item-main">
-            <div class="item-title">${escapeHtml(item.gift)}</div>
-            <div class="item-sub">${escapeHtml(item.occasion || '')} • ${item.price || 0} €${item.note ? ' • ' + escapeHtml(item.note) : ''}</div>
-          </div>
-          <div class="item-actions">
-            <button class="mini-icon-btn" title="Regalo fatto" onclick="markImminenteDone(${item.id})">
-              <span class="material-symbols-rounded">check</span>
-            </button>
-            <button class="mini-icon-btn" title="Elimina" onclick="deleteItem('imminenti', ${item.id})">
-              <span class="material-symbols-rounded">delete</span>
-            </button>
-          </div>
-        `;
-        immList.appendChild(div);
-      });
-
-      const wishesList = document.getElementById('wishesList');
-      wishesList.innerHTML = '';
-      document.getElementById('wishesCount').textContent = p.wishes.length;
-      p.wishes.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'item-row';
-        div.innerHTML = `
-          <div class="item-main">
-            <div class="item-title">${escapeHtml(item.title)}</div>
-            ${item.note ? `<div class="item-sub">${escapeHtml(item.note)}</div>` : ''}
-          </div>
-          <div class="item-actions">
-            <button class="mini-icon-btn" title="Sposta in Regali Imminenti" onclick="moveWishToImminenti(${item.id})">
-              <span class="material-symbols-rounded">event_upcoming</span>
-            </button>
-            <button class="mini-icon-btn" title="Elimina" onclick="deleteItem('wishes', ${item.id})">
-              <span class="material-symbols-rounded">delete</span>
-            </button>
-          </div>
-        `;
-        wishesList.appendChild(div);
-      });
-
-      const ownedList = document.getElementById('ownedList');
-      ownedList.innerHTML = '';
-      document.getElementById('ownedCount').textContent = p.owned.length;
-      p.owned.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'item-row';
-        div.innerHTML = `
-          <div class="item-main">
-            <div class="item-title">${escapeHtml(item.title)}</div>
-            ${item.category ? `<div class="item-sub">${escapeHtml(item.category)}</div>` : ''}
-          </div>
-          <div class="item-actions">
-            <button class="mini-icon-btn" title="Elimina" onclick="deleteItem('owned', ${item.id})">
-              <span class="material-symbols-rounded">delete</span>
-            </button>
-          </div>
-        `;
-        ownedList.appendChild(div);
-      });
-
-      const historyList = document.getElementById('historyList');
-      historyList.innerHTML = '';
-      let total = 0;
-      p.history.forEach(item => {
-        total += Number(item.price) || 0;
-        const div = document.createElement('div');
-        div.className = 'item-row';
-        div.innerHTML = `
-          <div class="item-main">
-            <div class="item-title">${escapeHtml(item.gift)}</div>
-            <div class="item-sub">${escapeHtml(item.occasion)} • ${item.price} € • ${escapeHtml(item.rating)}</div>
-          </div>
-          <div class="item-actions">
-            <button class="mini-icon-btn" title="Elimina" onclick="deleteItem('history', ${item.id})">
-              <span class="material-symbols-rounded">delete</span>
-            </button>
-          </div>
-        `;
-        historyList.appendChild(div);
-      });
-      document.getElementById('historyTotalBadge').textContent = `Totale: ${total} €`;
-
-      updateEngineBadge();
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    const personModal = document.getElementById('personModal');
-
-    function openPersonModal(profileObj = null) {
-      editingPersonId = profileObj ? profileObj.id : null;
-      document.getElementById('personModalTitle').textContent = profileObj
-        ? `Modifica ${profileObj.name}`
-        : 'Aggiungi nuova persona';
-      document.getElementById('personNameInput').value = profileObj ? profileObj.name : '';
-      document.getElementById('personIconSelect').value = profileObj ? (profileObj.icon || 'person') : 'person';
-      document.getElementById('personAccentSelect').value = profileObj ? (profileObj.accent || 'rose') : 'rose';
-      document.getElementById('personBirthInput').value = profileObj ? (profileObj.birthDate || '') : '';
-      document.getElementById('personTraitsInput').value = profileObj ? (profileObj.traits || '') : '';
-      document.getElementById('personSharedToggle').checked = profileObj ? Boolean(profileObj.sharedWithPartner) : true;
-
-      const delBtn = document.getElementById('deletePersonBtn');
-      delBtn.style.display = (profileObj && appData.profiles.length > 1) ? 'inline-flex' : 'none';
-
-      personModal.classList.add('open');
-      setTimeout(() => document.getElementById('personNameInput').focus(), 50);
-    }
-
-    document.getElementById('editCurrentProfileBtn').addEventListener('click', () => {
-      openPersonModal(getCurrentProfile());
-    });
-
-    document.getElementById('closePersonModalBtn').addEventListener('click', () => {
-      personModal.classList.remove('open');
-    });
-
-    document.getElementById('savePersonBtn').addEventListener('click', () => {
-      const name = document.getElementById('personNameInput').value.trim();
-      if (!name) {
-        showToast('Inserisci un nome');
-        return;
-      }
-      const icon = document.getElementById('personIconSelect').value;
-      const accent = document.getElementById('personAccentSelect').value;
-      const birthDate = document.getElementById('personBirthInput').value;
-      const traits = document.getElementById('personTraitsInput').value.trim();
-      const sharedWithPartner = document.getElementById('personSharedToggle').checked;
-
-      if (editingPersonId) {
-        const target = appData.profiles.find(p => p.id === editingPersonId);
-        if (target) {
-          target.name = name;
-          target.icon = icon;
-          target.accent = accent;
-          target.birthDate = birthDate;
-          target.traits = traits;
-          target.sharedWithPartner = sharedWithPartner;
-          target.updatedAt = new Date().toISOString();
-        }
-        saveData(false);
-        renderProfile();
-        maybeAutoSync(target);
-        showToast('Persona aggiornata!');
-      } else {
-        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'persona';
-        const uniqueId = `${slug}_${Date.now().toString(36)}`;
-        const created = makeProfile({
-          id: uniqueId,
-          name,
-          icon,
-          accent,
-          birthDate,
-          sharedWithPartner,
-          traits: traits || `Profilo dedicato a ${name}.`
-        });
-        appData.profiles.push(created);
-        appData.activeProfileId = created.id;
-        saveData(false);
-        clearAiSessionState();
-        renderProfile();
-        maybeAutoSync(created);
-        showToast(`${name} aggiunto/a!`);
-      }
-
-      personModal.classList.remove('open');
-    });
-
-    document.getElementById('deletePersonBtn').addEventListener('click', () => {
-      if (!editingPersonId || appData.profiles.length <= 1) return;
-      const idx = appData.profiles.findIndex(p => p.id === editingPersonId);
-      if (idx === -1) return;
-      const removed = appData.profiles[idx];
-      appData.profiles.splice(idx, 1);
-      if (appData.activeProfileId === removed.id) {
-        appData.activeProfileId = appData.profiles[0].id;
-      }
-      saveData(false);
-      clearAiSessionState();
-      renderProfile();
-      personModal.classList.remove('open');
-      if (removed.sharedWithPartner) {
-        syncWithJsonBin({ pullFirst: false, pushAfter: true, silent: true });
-      }
-      showToast(`${removed.name} rimosso/a`);
-    });
-
-    document.getElementById('toggleProfileShareBtn').addEventListener('click', () => {
-      const p = getCurrentProfile();
-      p.sharedWithPartner = !p.sharedWithPartner;
-      p.updatedAt = new Date().toISOString();
-      saveData(false);
-      renderProfile();
-      if (p.sharedWithPartner) {
-        syncWithJsonBin({ pullFirst: true, pushAfter: true, silent: false });
-      } else {
-        showToast(`${p.name} ora è privato su questo dispositivo`);
-      }
-    });
-
-    document.getElementById('quickSyncBtn').addEventListener('click', () => {
-      syncWithJsonBin({ pullFirst: true, pushAfter: true, silent: false });
-    });
-
-    window.deleteItem = function(section, id) {
-      const p = getCurrentProfile();
-      p[section] = p[section].filter(x => x.id !== id);
-      saveData(true);
-      renderProfile();
-      maybeAutoSync(p);
-      showToast('Elemento rimosso');
-    };
-
-    window.moveWishToImminenti = function(id) {
-      const p = getCurrentProfile();
-      const wish = p.wishes.find(x => x.id === id);
-      if (!wish) return;
-      p.wishes = p.wishes.filter(x => x.id !== id);
-      p.imminenti.unshift({
-        id: Date.now(),
-        gift: wish.title,
-        occasion: document.getElementById('aiOccasion').value || 'Prossima festività',
-        price: Number(document.getElementById('aiBudget').value) || 0,
-        note: wish.note || 'Spostato da Wish List'
-      });
-      saveData(true);
-      renderProfile();
-      maybeAutoSync(p);
-      showToast('Spostato in Regali Imminenti!');
-    };
-
-    window.markImminenteDone = function(id) {
-      const p = getCurrentProfile();
-      const target = p.imminenti.find(x => x.id === id);
-      if (!target) return;
-      p.imminenti = p.imminenti.filter(x => x.id !== id);
-      p.history.unshift({
-        id: Date.now(),
-        gift: target.gift,
-        occasion: target.occasion || 'Occasione',
-        price: Number(target.price) || 0,
-        rating: 'Adorato ★★★★★'
-      });
-      p.owned.unshift({
-        id: Date.now() + 1,
-        title: target.gift,
-        category: target.occasion || 'Regalo fatto'
-      });
-      saveData(true);
-      renderProfile();
-      maybeAutoSync(p);
-      showToast('Regalo completato e salvato nello Storico!');
-    };
-
-    window.moveIdeaToImminenti = function(title, price) {
-      const p = getCurrentProfile();
-      const occasion = document.getElementById('aiOccasion').value || 'Prossima festività';
-      p.imminenti.unshift({
-        id: Date.now(),
-        gift: title,
-        occasion,
-        price: Number(price) || 0,
-        note: 'Proposta da Regalo Perfetto'
-      });
-      saveData(true);
-      renderProfile();
-      maybeAutoSync(p);
-      showToast('Aggiunto ai Regali Imminenti!');
-    };
-
-    window.keepIdeaInWishlist = function(title) {
-      const p = getCurrentProfile();
-      p.wishes.unshift({
-        id: Date.now(),
-        title,
-        note: 'Idea futura da Wish List'
-      });
-      saveData(true);
-      renderProfile();
-      maybeAutoSync(p);
-      showToast('Salvato nella Wish List!');
-    };
-
-    document.querySelectorAll('.nav-item').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
-    });
-
-    document.getElementById('savePersonalityBtn').addEventListener('click', () => {
-      const p = getCurrentProfile();
-      p.traits = document.getElementById('personalityTraits').value.trim();
-      const evoEl = document.getElementById('evolutionPhase');
-      if (evoEl && evoEl.value.trim()) {
-        p.evolution = evoEl.value.trim();
-      }
-      saveData(true);
-      maybeAutoSync(p);
-      showToast('Profilo salvato!');
-    });
-
-    document.getElementById('addWishBtn').addEventListener('click', () => {
-      const p = getCurrentProfile();
-      const title = document.getElementById('newWishTitle').value.trim();
-      const note = document.getElementById('newWishNote').value.trim();
-      if (!title) return;
-      p.wishes.unshift({ id: Date.now(), title, note });
-      document.getElementById('newWishTitle').value = '';
-      document.getElementById('newWishNote').value = '';
-      saveData(true);
-      renderProfile();
-      maybeAutoSync(p);
-      showToast('Aggiunto alla Wish List!');
-    });
-
-    document.getElementById('addImmBtn').addEventListener('click', () => {
-      const p = getCurrentProfile();
-      const gift = document.getElementById('newImmGift').value.trim();
-      const occasion = document.getElementById('newImmOccasion').value.trim() || 'Prossima festività';
-      const price = Number(document.getElementById('newImmPrice').value) || 0;
-      const note = document.getElementById('newImmNote').value.trim();
-      if (!gift) return;
-      p.imminenti.unshift({ id: Date.now(), gift, occasion, price, note });
-      document.getElementById('newImmGift').value = '';
-      document.getElementById('newImmOccasion').value = '';
-      document.getElementById('newImmPrice').value = '';
-      document.getElementById('newImmNote').value = '';
-      saveData(true);
-      renderProfile();
-      maybeAutoSync(p);
-      showToast('Aggiunto a Imminenti!');
-    });
-
-    document.getElementById('addOwnedBtn').addEventListener('click', () => {
-      const p = getCurrentProfile();
-      const title = document.getElementById('newOwnedTitle').value.trim();
-      const category = document.getElementById('newOwnedCategory').value.trim();
-      if (!title) return;
-      p.owned.unshift({ id: Date.now(), title, category });
-      document.getElementById('newOwnedTitle').value = '';
-      document.getElementById('newOwnedCategory').value = '';
-      saveData(true);
-      renderProfile();
-      maybeAutoSync(p);
-      showToast('Aggiunto ai posseduti');
-    });
-
-    document.getElementById('addHistoryBtn').addEventListener('click', () => {
-      const p = getCurrentProfile();
-      const gift = document.getElementById('newHistGift').value.trim();
-      const occasion = document.getElementById('newHistOccasion').value.trim() || 'Regalo';
-      const price = Number(document.getElementById('newHistPrice').value) || 0;
-      const rating = document.getElementById('newHistRating').value;
-      if (!gift) return;
-      p.history.unshift({ id: Date.now(), gift, occasion, price, rating });
-      document.getElementById('newHistGift').value = '';
-      document.getElementById('newHistOccasion').value = '';
-      document.getElementById('newHistPrice').value = '';
-      saveData(true);
-      renderProfile();
-      maybeAutoSync(p);
-      showToast('Regalo salvato nello storico');
-    });
-
-    const settingsModal = document.getElementById('settingsModal');
-    document.getElementById('openSettingsBtn').addEventListener('click', () => {
-      document.getElementById('geminiKeyInput').value = appSettings.geminiKey;
-      document.getElementById('groqKeyInput').value = appSettings.groqKey;
-      document.getElementById('jsonbinIdInput').value = appSettings.jsonbinId || '';
-      document.getElementById('jsonbinKeyInput').value = appSettings.jsonbinKey || '';
-      document.querySelectorAll('.test-result').forEach(el => { el.className = 'test-result'; el.textContent = ''; });
-      applySkin(appSettings.skin);
-      settingsModal.classList.add('open');
-    });
-
-    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
-    document.querySelectorAll('.skin-option').forEach(btn => {
-      btn.addEventListener('click', () => { appSettings.skin = btn.dataset.skin; applySkin(appSettings.skin); });
-    });
-
-    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
-      appSettings.geminiKey = document.getElementById('geminiKeyInput').value.trim();
-      appSettings.groqKey = document.getElementById('groqKeyInput').value.trim();
-      appSettings.jsonbinId = document.getElementById('jsonbinIdInput').value.trim();
-      appSettings.jsonbinKey = document.getElementById('jsonbinKeyInput').value.trim();
-      saveSettings();
-      updateEngineBadge();
-      settingsModal.classList.remove('open');
-      showToast('Impostazioni salvate!');
-    });
-
-    document.getElementById('syncNowBtn').addEventListener('click', () => {
-      appSettings.jsonbinId = document.getElementById('jsonbinIdInput').value.trim();
-      appSettings.jsonbinKey = document.getElementById('jsonbinKeyInput').value.trim();
-      saveSettings();
-      syncWithJsonBin({ pullFirst: true, pushAfter: true, silent: false });
-    });
-
-    document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `regalo-perfetto-backup-${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById('importJsonInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
-            appData = parsed;
-            saveData(false);
-            renderProfile();
-            showToast('Backup ripristinato!');
-          } else if (parsed.giulia && parsed.emily) {
-            const migrated = createDefaultMultiData();
-            migrated.profiles[0] = { ...migrated.profiles[0], ...parsed.giulia, id: 'giulia', name: 'Giulia' };
-            migrated.profiles[1] = { ...migrated.profiles[1], ...parsed.emily, id: 'emily', name: 'Emily' };
-            appData = migrated;
-            saveData(false);
-            renderProfile();
-            showToast('Backup ripristinato e migrato!');
-          } else {
-            showToast('Formato backup non riconosciuto');
-          }
-        } catch { showToast('File JSON non valido'); }
-      };
-      reader.readAsText(file);
-    });
-
-    function buildPrompt(excludedTitles = []) {
-      const p = getCurrentProfile();
-      const ageText = computeAgeFromDate(p.birthDate);
-      const occasion = document.getElementById('aiOccasion').value;
-      const budget = document.getElementById('aiBudget').value;
-      const timing = document.getElementById('aiTiming').value;
-      const extra = document.getElementById('aiNote').value.trim();
-      const avoided = [...(p.history || []).map(h => h.gift), ...excludedTitles].filter(Boolean);
-
-      return `Sei l'agente IA "Regalo Perfetto". Suggerisci esattamente 4 NUOVE idee regalo (diverse dalle precedenti) mirate SOLO per ${p.name}${ageText ? ` (età attuale: ${ageText})` : ''}.
-Occasione: ${occasion} | Budget massimo: ${budget} € | Tempistica: ${timing} | Vincolo extra: ${extra || 'Nessuno'} | Batch #${batchCounter}
-Personalità: ${p.traits || 'Non specificata'}
-${p.evolution ? `Fase / note evolutive: ${p.evolution}` : ''}
-Wish List attuale: ${(p.wishes || []).map(w => w.title).join(', ') || 'Nessuna'}
-Già posseduto (evita doppioni): ${(p.owned || []).map(o => o.title).join(', ') || 'Nessuno'}
-Già fatto o già proposto in questa sessione (NON riproporre): ${avoided.join(', ') || 'Nessuno'}
-
-Rispondi SOLO con un array JSON valido di 4 oggetti:
-[{"title": "...", "price": 35, "reason": "..."}]`;
-    }
-
-    function generateLocalSmartIdeas(excludedTitles = []) {
-      const p = getCurrentProfile();
-      const ageText = computeAgeFromDate(p.birthDate);
-      const budget = Number(document.getElementById('aiBudget').value) || 50;
-      const occasion = document.getElementById('aiOccasion').value;
-
-      const genericPool = [
-        { title: `Selezione gourmet o infusi artigianali per ${p.name}`, price: Math.min(budget, 28), reason: `Un pensiero curato per ${occasion}, facile da apprezzare e senza ingombro.` },
-        { title: `Oggetto artigianale o d'arredo su misura per ${p.name}`, price: Math.min(budget, 38), reason: "Valore affettivo e cura dei dettagli in linea con il profilo." },
-        { title: `Esperienza condivisa o pausa dedicata (${occasion})`, price: budget, reason: "Crea un ricordo concreto senza aggiungere doppioni all'inventario." },
-        { title: `Libro illustrato o manuale legato alle sue passioni`, price: Math.min(budget, 25), reason: "Stimola interessi e momenti di relax." },
-        { title: `Accessorio pratico di qualità per la quotidianità`, price: Math.min(budget, 32), reason: "Utile e ben calibrato sul budget impostato." },
-        { title: `Cofanetto degustazione o kit creativo tematico`, price: Math.min(budget, 30), reason: "Permette di provare qualcosa di nuovo senza impegnare troppo spazio." }
-      ];
-
-      const childPool = [
-        { title: `Albo illustrato con storie di avventura e animali`, price: Math.min(budget, 20), reason: `Adatto ${ageText ? `a ${ageText}` : 'alla fase di crescita'}, ottimo per la lettura serale.` },
-        { title: `Set di gioco simbolico o costruzione accessibile`, price: Math.min(budget, 35), reason: "Stimola immaginazione, linguaggio e gioco autonomo." },
-        { title: `Accessorio da uscita o esplorazione all'aria aperta`, price: Math.min(budget, 26), reason: "Ideale per accompagnare movimento e scoperte." },
-        { title: `Attività creativa manuale (timbri, adesivi o colori lavabili)`, price: Math.min(budget, 22), reason: "Favorisce motricità fine e creatività." }
-      ];
-
-      const sourcePool = ageText ? [...childPool, ...genericPool] : [...genericPool, ...childPool];
-      const lowerExcluded = new Set(excludedTitles.map(t => t.toLowerCase()));
-      let filtered = sourcePool.filter(item => !lowerExcluded.has(item.title.toLowerCase()));
-      if (filtered.length < 4) filtered = [...sourcePool];
-      return [...filtered].sort(() => Math.random() - 0.5).slice(0, 4);
-    }
-
-    async function generateWithAutoFallback(prompt, temp) {
-      const geminiKey = (appSettings.geminiKey || '').trim();
-      const groqKey = (appSettings.groqKey || '').trim();
-
-      if (geminiKey) {
-        try {
-          const out = await callGeminiApi(geminiKey, appSettings.geminiModel, prompt, temp, true);
-          return { ideas: parseIdeasJson(out.text), engineLabel: 'Google Gemini' };
-        } catch (geminiErr) {
-          if (groqKey) {
-            try {
-              const out = await callGroqApi(groqKey, appSettings.groqModel, prompt, temp);
-              return { ideas: parseIdeasJson(out.text), engineLabel: 'Groq (Fallback)' };
-            } catch (groqErr) {
-              throw new Error(`Gemini: ${geminiErr.message} | Groq: ${groqErr.message}`);
-            }
-          }
-          throw geminiErr;
-        }
-      }
-
-      if (groqKey) {
-        const out = await callGroqApi(groqKey, appSettings.groqModel, prompt, temp);
-        return { ideas: parseIdeasJson(out.text), engineLabel: 'Groq' };
-      }
-
-      await new Promise(r => setTimeout(r, 350));
-      return { ideas: null, engineLabel: 'Motore Smart Locale' };
-    }
-
-    async function runAiGeneration(mode = 'fresh') {
-      const mainBtn = document.getElementById('generateIdeasBtn');
-      const randBtn = document.getElementById('randomizeIdeasBtn');
-      const moreBtn = document.getElementById('generateMoreIdeasBtn');
-      const container = document.getElementById('aiResultsContainer');
-      const moreRow = document.getElementById('aiMoreActionsRow');
-      const badge = document.getElementById('activeEngineBadge');
-
-      if (mode === 'fresh') {
-        sessionProposedTitles = [];
-        batchCounter = 1;
-      } else if (mode === 'randomize') {
-        batchCounter += Math.floor(Math.random() * 50) + 10;
-      } else {
-        batchCounter += 1;
-      }
-
-      const activeBtn = mode === 'randomize' ? randBtn : (mode === 'append' ? moreBtn : mainBtn);
-      const origHtml = activeBtn.innerHTML;
-      mainBtn.disabled = true;
-      if (randBtn) randBtn.disabled = true;
-      if (moreBtn) moreBtn.disabled = true;
-      activeBtn.innerHTML = `<span class="spinner"></span><span>Genero...</span>`;
-
-      const excludeList = mode === 'randomize' ? [] : sessionProposedTitles;
-      let ideas = [];
-      const prompt = buildPrompt(excludeList);
-      const temp = mode === 'randomize' ? 1.0 : 0.85;
-
-      try {
-        const res = await generateWithAutoFallback(prompt, temp);
-        badge.textContent = res.engineLabel;
-        ideas = res.ideas || generateLocalSmartIdeas(excludeList);
-      } catch (err) {
-        showToast(`IA non disponibile (${err.message}) → uso locale`);
-        badge.textContent = 'Fallback Locale';
-        ideas = generateLocalSmartIdeas(excludeList);
-      }
-
-      if (mode !== 'append') {
-        container.innerHTML = '';
-        sessionProposedTitles = [];
-      }
-
-      ideas.forEach(idea => {
-        if (!idea || !idea.title) return;
-        const rawTitle = String(idea.title).trim();
-        const rawReason = String(idea.reason || '').trim();
-        const price = Number(idea.price) || 0;
-        sessionProposedTitles.push(rawTitle);
-
-        const card = document.createElement('div');
-        card.className = 'ai-card';
-
-        const topDiv = document.createElement('div');
-        topDiv.className = 'ai-top';
-
-        const titleEl = document.createElement('div');
-        titleEl.className = 'item-title';
-        titleEl.textContent = rawTitle;
-
-        const priceEl = document.createElement('div');
-        priceEl.className = 'ai-price';
-        priceEl.textContent = `~ ${price} €`;
-
-        topDiv.appendChild(titleEl);
-        topDiv.appendChild(priceEl);
-
-        const reasonEl = document.createElement('div');
-        reasonEl.className = 'ai-reason';
-        reasonEl.textContent = rawReason;
-
-        const actionsDiv = document.createElement('div');
-        actionsDiv.style.cssText = 'display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:4px;';
-
-        const wishBtn = document.createElement('button');
-        wishBtn.type = 'button';
-        wishBtn.className = 'btn btn-outline btn-sm';
-        wishBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">bookmark_add</span><span>In Wish List</span>`;
-        wishBtn.addEventListener('click', () => {
-          window.keepIdeaInWishlist(rawTitle);
-          wishBtn.disabled = true;
-          wishBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">check</span><span>Salvato in Wish List</span>`;
-        });
-
-        const immBtn = document.createElement('button');
-        immBtn.type = 'button';
-        immBtn.className = 'btn btn-primary btn-sm';
-        immBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">event_upcoming</span><span>Imminente & Watch</span>`;
-        immBtn.addEventListener('click', () => {
-          window.moveIdeaToImminenti(rawTitle, price);
-          immBtn.disabled = true;
-          immBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">check</span><span>Aggiunto a Imminenti</span>`;
-        });
-
-        actionsDiv.appendChild(wishBtn);
-        actionsDiv.appendChild(immBtn);
-
-        card.appendChild(topDiv);
-        card.appendChild(reasonEl);
-        card.appendChild(actionsDiv);
-        container.appendChild(card);
-      });
-
-      if (ideas.length > 0 && moreRow) {
-        moreRow.style.display = 'flex';
-      }
-
-      mainBtn.disabled = false;
-      if (randBtn) randBtn.disabled = false;
-      if (moreBtn) moreBtn.disabled = false;
-      activeBtn.innerHTML = origHtml;
-    }
-
-    document.getElementById('generateIdeasBtn').addEventListener('click', () => runAiGeneration('fresh'));
-    document.getElementById('randomizeIdeasBtn').addEventListener('click', () => runAiGeneration('randomize'));
-    document.getElementById('generateMoreIdeasBtn').addEventListener('click', () => runAiGeneration('append'));
-    document.getElementById('clearAiIdeasBtn').addEventListener('click', () => {
-      clearAiSessionState();
-    });
-
-    renderProfile();
-    if (appSettings.jsonbinId && appSettings.jsonbinKey) {
-      syncWithJsonBin({ pullFirst: true, pushAfter: false, silent: true });
-    }
-  </script>
-</body>
-</html>
-<script>
-  (function () {
-    const EXPECTED_SHA256 = "280734ab2a2361bbc34003c55e1bfcdf8f1f84a8b1022df409b14410b6fb8e82";
-    const SESSION_KEY = "rp_webapp_unlocked_v1";
-
-    const overlay = document.getElementById("lockScreen");
-    const input = document.getElementById("lockPassInput");
-    const btn = document.getElementById("lockUnlockBtn");
-    const errMsg = document.getElementById("lockErrorMsg");
-
-    if (!overlay || !input || !btn || !errMsg) return;
-
-    async function sha256Hex(text) {
-      const data = new TextEncoder().encode(text);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(hashBuffer))
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
-    }
-
-    function unlock(persist = true) {
-      if (persist) {
-        sessionStorage.setItem(SESSION_KEY, "1");
-      }
-      overlay.style.display = "none";
-      input.value = "";
-      errMsg.textContent = "";
-    }
-
-    function lock() {
-      sessionStorage.removeItem(SESSION_KEY);
-      input.value = "";
-      errMsg.textContent = "";
-      overlay.style.display = "flex";
-      setTimeout(() => input.focus(), 50);
-    }
-
-    window.lockGiftWebApp = lock;
-
-    if (sessionStorage.getItem(SESSION_KEY) === "1") {
-      unlock(false);
-      return;
-    }
-
-    setTimeout(() => input.focus(), 80);
-
-    async function attemptUnlock() {
-      const val = input.value;
-      if (!val) {
-        errMsg.textContent = "Inserisci la password";
-        return;
-      }
-      if (EXPECTED_SHA256 === "SOSTITUISCI_CON_HASH_SHA256") {
-        errMsg.textContent = "Imposta prima l'hash SHA-256 nel codice";
-        return;
-      }
-      const digest = await sha256Hex(val);
-      if (digest === EXPECTED_SHA256.toLowerCase()) {
-        unlock(true);
-      } else {
-        errMsg.textContent = "Password errata";
-        input.select();
-      }
-    }
-
-    btn.addEventListener("click", attemptUnlock);
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") attemptUnlock();
-    });
-  })();
-</script>
+            msg.includes('

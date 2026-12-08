@@ -1,4 +1,4 @@
-const CACHE_NAME = 'regalo-perfetto-v11';
+const CACHE_NAME = 'regalo-perfetto-v12';
 const ASSETS = [
   './',
   './index.html',
@@ -26,6 +26,22 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+
+  // Network-first per HTML/navigazione così gli aggiornamenti arrivano subito
+  if (event.request.mode === 'navigate' || url.pathname.endsWith('index.html')) {
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          return res;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       return cached || fetch(event.request).catch(() => caches.match('./index.html'));
