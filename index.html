@@ -948,33 +948,63 @@
         <div class="card-header" style="padding:0;">
           <div class="card-title" style="font-size: 0.9rem;">
             <span class="material-symbols-rounded">sync</span>
-            <span>JSONBin.io (Sync Condiviso & Watch)</span>
+            <span>JSONBin.io (Condiviso Partner)</span>
           </div>
           <a class="link-chip" href="https://jsonbin.io/app/bins" target="_blank" rel="noopener noreferrer">
             <span>JSONBin</span>
             <span class="material-symbols-rounded" style="font-size:15px;">open_in_new</span>
           </a>
         </div>
-        <p class="item-sub">Solo i profili con sincronizzazione attiva vengono inviati e uniti su JSONBin. I profili privati restano solo qui.</p>
+        <p class="item-sub">Sincronizza con il partner solo i profili con flag <strong>Condiviso</strong> attivo. I profili privati restano esclusi.</p>
         <div class="field">
-          <label for="jsonbinIdInput">JSONBin Bin ID</label>
+          <label for="jsonbinIdInput">Bin Condiviso ID</label>
           <input type="text" id="jsonbinIdInput" placeholder="Es. 6751a2b3acd3cb34a8b..." />
         </div>
         <div class="field">
-          <label for="jsonbinKeyInput">JSONBin X-Master-Key</label>
+          <label for="jsonbinKeyInput">Bin Condiviso X-Master-Key</label>
           <input type="password" id="jsonbinKeyInput" placeholder="$2a$10$..." />
         </div>
         <div class="row-2">
           <button class="btn btn-tonal btn-sm" id="testJsonbinBtn" type="button">
             <span class="material-symbols-rounded" style="font-size:16px;">science</span>
-            <span>Testa Connessione Bin</span>
+            <span>Testa Bin Condiviso</span>
           </button>
           <button class="btn btn-outline btn-sm" id="syncNowBtn" type="button">
             <span class="material-symbols-rounded" style="font-size:16px;">cloud_sync</span>
-            <span>Sync Ora</span>
+            <span>Sync Condiviso</span>
           </button>
         </div>
         <div class="test-result" id="jsonbinTestResult"></div>
+      </div>
+
+      <div class="card" style="padding: 14px; gap: 10px; background: var(--surface-container);">
+        <div class="card-header" style="padding:0;">
+          <div class="card-title" style="font-size: 0.9rem;">
+            <span class="material-symbols-rounded">watch</span>
+            <span>JSONBin.io (Watch Personale)</span>
+          </div>
+          <span class="pill-badge">Tutti i profili</span>
+        </div>
+        <p class="item-sub">Bin dedicato esclusivamente al tuo Watch: riceve <strong>tutti</strong> i profili del dispositivo (inclusi quelli privati come Giulia).</p>
+        <div class="field">
+          <label for="watchJsonbinIdInput">Watch Bin ID</label>
+          <input type="text" id="watchJsonbinIdInput" placeholder="Es. 6751b9c8acd3cb34a8c..." />
+        </div>
+        <div class="field">
+          <label for="watchJsonbinKeyInput">Watch X-Master-Key</label>
+          <input type="password" id="watchJsonbinKeyInput" placeholder="$2a$10$..." />
+        </div>
+        <div class="row-2">
+          <button class="btn btn-tonal btn-sm" id="testWatchJsonbinBtn" type="button">
+            <span class="material-symbols-rounded" style="font-size:16px;">science</span>
+            <span>Testa Bin Watch</span>
+          </button>
+          <button class="btn btn-outline btn-sm" id="syncWatchNowBtn" type="button">
+            <span class="material-symbols-rounded" style="font-size:16px;">watch</span>
+            <span>Sync Watch Ora</span>
+          </button>
+        </div>
+        <div class="test-result" id="watchJsonbinTestResult"></div>
       </div>
 
       <button class="btn btn-primary" id="saveSettingsBtn" type="button">
@@ -1155,7 +1185,9 @@
       groqKey: '',
       groqModel: 'auto',
       jsonbinId: '',
-      jsonbinKey: ''
+      jsonbinKey: '',
+      watchJsonbinId: '',
+      watchJsonbinKey: ''
     };
 
     let appData = migrateOrLoadData();
@@ -1266,15 +1298,14 @@
       };
     }
 
-    function buildJsonBinPayload() {
-      const sharedProfiles = appData.profiles
-        .filter(p => p.sharedWithPartner)
-        .map(serializeSharedProfile);
-
-      const giuliaShared = sharedProfiles.find(p => p.id === 'giulia');
-      const emilyShared = sharedProfiles.find(p => p.id === 'emily');
-
-      const toWatchFormat = (p) => p ? ({
+    function toWatchFormat(p) {
+      if (!p) return { imminenti: [], wishlist: [] };
+      return {
+        id: p.id,
+        name: p.name,
+        icon: p.icon || 'person',
+        accent: p.accent || 'rose',
+        sharedWithPartner: Boolean(p.sharedWithPartner),
         imminenti: (p.imminenti || []).map(i => ({
           title: i.gift || i.title || '',
           occasion: i.occasion || '',
@@ -1285,7 +1316,16 @@
           title: w.title || '',
           note: w.note || ''
         }))
-      }) : ({ imminenti: [], wishlist: [] });
+      };
+    }
+
+    function buildJsonBinPayload() {
+      const sharedProfiles = appData.profiles
+        .filter(p => p.sharedWithPartner)
+        .map(serializeSharedProfile);
+
+      const giuliaShared = sharedProfiles.find(p => p.id === 'giulia');
+      const emilyShared = sharedProfiles.find(p => p.id === 'emily');
 
       return {
         updatedAt: new Date().toISOString(),
@@ -1293,6 +1333,44 @@
         giulia: toWatchFormat(giuliaShared),
         emily: toWatchFormat(emilyShared)
       };
+    }
+
+    function buildWatchBinPayload() {
+      const allProfiles = appData.profiles.map(toWatchFormat);
+      const giulia = appData.profiles.find(p => p.id === 'giulia');
+      const emily = appData.profiles.find(p => p.id === 'emily');
+
+      return {
+        updatedAt: new Date().toISOString(),
+        profiles: allProfiles,
+        giulia: toWatchFormat(giulia),
+        emily: toWatchFormat(emily)
+      };
+    }
+
+    async function pushToWatchBin({ silent = true } = {}) {
+      const watchBinId = (appSettings.watchJsonbinId || '').trim();
+      const watchKey = (appSettings.watchJsonbinKey || '').trim();
+      if (!watchBinId || !watchKey) {
+        if (!silent) showToast('Inserisci Watch Bin ID e Key nelle Impostazioni');
+        return false;
+      }
+      try {
+        const putRes = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(watchBinId)}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': watchKey
+          },
+          body: JSON.stringify(buildWatchBinPayload())
+        });
+        if (!putRes.ok) throw new Error('Watch JSONBin HTTP error');
+        if (!silent) showToast('Watch sincronizzato con tutti i profili!');
+        return true;
+      } catch {
+        if (!silent) showToast('Errore sincronizzazione Watch Bin');
+        return false;
+      }
     }
 
     function mergeRemoteSharedProfiles(remoteRecord) {
@@ -1334,40 +1412,50 @@
       return changed;
     }
 
-    async function syncWithJsonBin({ pullFirst = true, pushAfter = true, silent = false } = {}) {
+    async function syncWithJsonBin({ pullFirst = true, pushAfter = true, syncWatch = true, silent = false } = {}) {
       const binId = (appSettings.jsonbinId || '').trim();
       const masterKey = (appSettings.jsonbinKey || '').trim();
-      if (!binId || !masterKey) {
-        if (!silent) showToast('Inserisci Bin ID e Key JSONBin nelle Impostazioni');
+      const hasSharedBin = Boolean(binId && masterKey);
+      const hasWatchBin = Boolean((appSettings.watchJsonbinId || '').trim() && (appSettings.watchJsonbinKey || '').trim());
+
+      if (!hasSharedBin && !hasWatchBin) {
+        if (!silent) showToast('Configura almeno un Bin JSONBin nelle Impostazioni');
         return;
       }
+
       try {
         let pulledNew = false;
-        if (pullFirst) {
-          const getRes = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`, {
-            headers: { 'X-Master-Key': masterKey }
-          });
-          if (getRes.ok) {
-            const getJson = await getRes.json();
-            pulledNew = mergeRemoteSharedProfiles(getJson?.record);
-            if (pulledNew) renderProfile();
+        if (hasSharedBin) {
+          if (pullFirst) {
+            const getRes = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`, {
+              headers: { 'X-Master-Key': masterKey }
+            });
+            if (getRes.ok) {
+              const getJson = await getRes.json();
+              pulledNew = mergeRemoteSharedProfiles(getJson?.record);
+              if (pulledNew) renderProfile();
+            }
+          }
+
+          if (pushAfter) {
+            const putRes = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Master-Key': masterKey
+              },
+              body: JSON.stringify(buildJsonBinPayload())
+            });
+            if (!putRes.ok) throw new Error('JSONBin HTTP error');
           }
         }
 
-        if (pushAfter) {
-          const putRes = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}`, {
-            method: 'PUT',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Master-Key': masterKey
-            },
-            body: JSON.stringify(buildJsonBinPayload())
-          });
-          if (!putRes.ok) throw new Error('JSONBin HTTP error');
+        if (syncWatch && hasWatchBin) {
+          await pushToWatchBin({ silent: true });
         }
 
         if (!silent) {
-          showToast(pulledNew ? 'Sincronizzato e aggiornato!' : 'Liste condivise sincronizzate!');
+          showToast(pulledNew ? 'Sincronizzato e aggiornato!' : 'Sincronizzazione completata!');
         }
       } catch {
         if (!silent) showToast('Errore sincronizzazione JSONBin');
@@ -1376,7 +1464,10 @@
 
     function maybeAutoSync(profile) {
       if (profile && profile.sharedWithPartner && appSettings.jsonbinId && appSettings.jsonbinKey) {
-        syncWithJsonBin({ pullFirst: true, pushAfter: true, silent: true });
+        syncWithJsonBin({ pullFirst: true, pushAfter: true, syncWatch: false, silent: true });
+      }
+      if (appSettings.watchJsonbinId && appSettings.watchJsonbinKey) {
+        pushToWatchBin({ silent: true });
       }
     }
 
@@ -1578,6 +1669,25 @@
         setTestBadge('jsonbinTestResult', true, 'Bin raggiungibile e chiave valida!');
       } catch (e) {
         setTestBadge('jsonbinTestResult', false, `Errore Bin (${e.message}). Controlla ID e Master Key.`);
+      }
+    });
+
+    document.getElementById('testWatchJsonbinBtn').addEventListener('click', async () => {
+      const binId = document.getElementById('watchJsonbinIdInput').value.trim();
+      const key = document.getElementById('watchJsonbinKeyInput').value.trim();
+      if (!binId || !key) {
+        setTestBadge('watchJsonbinTestResult', false, 'Inserisci sia Watch Bin ID che X-Master-Key.');
+        return;
+      }
+      setTestBadge('watchJsonbinTestResult', true, 'Verifica Watch Bin in corso...');
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`, {
+          headers: { 'X-Master-Key': key }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setTestBadge('watchJsonbinTestResult', true, 'Watch Bin raggiungibile e chiave valida!');
+      } catch (e) {
+        setTestBadge('watchJsonbinTestResult', false, `Errore Watch Bin (${e.message}). Controlla ID e Master Key.`);
       }
     });
 
@@ -2065,6 +2175,8 @@
       document.getElementById('groqKeyInput').value = appSettings.groqKey;
       document.getElementById('jsonbinIdInput').value = appSettings.jsonbinId || '';
       document.getElementById('jsonbinKeyInput').value = appSettings.jsonbinKey || '';
+      document.getElementById('watchJsonbinIdInput').value = appSettings.watchJsonbinId || '';
+      document.getElementById('watchJsonbinKeyInput').value = appSettings.watchJsonbinKey || '';
       document.getElementById('newDevicePinInput').value = '';
       document.querySelectorAll('.test-result').forEach(el => { el.className = 'test-result'; el.textContent = ''; });
       updateDevicePinBadge();
@@ -2082,6 +2194,8 @@
       appSettings.groqKey = document.getElementById('groqKeyInput').value.trim();
       appSettings.jsonbinId = document.getElementById('jsonbinIdInput').value.trim();
       appSettings.jsonbinKey = document.getElementById('jsonbinKeyInput').value.trim();
+      appSettings.watchJsonbinId = document.getElementById('watchJsonbinIdInput').value.trim();
+      appSettings.watchJsonbinKey = document.getElementById('watchJsonbinKeyInput').value.trim();
       saveSettings();
       updateEngineBadge();
       settingsModal.classList.remove('open');
@@ -2092,7 +2206,14 @@
       appSettings.jsonbinId = document.getElementById('jsonbinIdInput').value.trim();
       appSettings.jsonbinKey = document.getElementById('jsonbinKeyInput').value.trim();
       saveSettings();
-      syncWithJsonBin({ pullFirst: true, pushAfter: true, silent: false });
+      syncWithJsonBin({ pullFirst: true, pushAfter: true, syncWatch: false, silent: false });
+    });
+
+    document.getElementById('syncWatchNowBtn').addEventListener('click', () => {
+      appSettings.watchJsonbinId = document.getElementById('watchJsonbinIdInput').value.trim();
+      appSettings.watchJsonbinKey = document.getElementById('watchJsonbinKeyInput').value.trim();
+      saveSettings();
+      pushToWatchBin({ silent: false });
     });
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
@@ -2487,8 +2608,8 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
     })();
 
     renderProfile();
-    if (appSettings.jsonbinId && appSettings.jsonbinKey) {
-      syncWithJsonBin({ pullFirst: true, pushAfter: false, silent: true });
+    if ((appSettings.jsonbinId && appSettings.jsonbinKey) || (appSettings.watchJsonbinId && appSettings.watchJsonbinKey)) {
+      syncWithJsonBin({ pullFirst: true, pushAfter: false, syncWatch: true, silent: true });
     }
   </script>
 </body>
