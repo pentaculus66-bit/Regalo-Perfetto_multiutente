@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Regalo Perfetto</title>
+  <meta name="theme-color" content="#000000" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Regalo Perfetto" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --transition: 0.2s cubic-bezier(0.2, 0, 0, 1);
+
+      --bg: #FAF7F5;
+      --surface: #FFFFFF;
+      --surface-variant: #F2ECE9;
+      --surface-container: #F5F0ED;
+      --outline: #E2D9D5;
+      --text: #1E1A18;
+      --text-muted: #6A605C;
+
+      --primary: #9C4146;
+      --on-primary: #FFFFFF;
+      --primary-container: #FFDAD9;
+      --on-primary-container: #400009;
+      --secondary-container: #F7DCE0;
+      --on-secondary-container: #2C1518;
+    }
+
+    body[data-profile-accent="warm"] {
+      --primary: #8F4E00;
+      --on-primary: #FFFFFF;
+      --primary-container: #FFDCC1;
+      --on-primary-container: #2E1500;
+      --secondary-container: #F5DEC9;
+      --on-secondary-container: #281808;
+    }
+
+    body[data-profile-accent="plum"] {
+      --primary: #6D3B7D;
+      --on-primary: #FFFFFF;
+      --primary-container: #F5D9FF;
+      --on-primary-container: #270035;
+      --secondary-container: #EAD9F0;
+      --on-secondary-container: #231429;
+    }
+
+    body[data-profile-accent="teal"] {
+      --primary: #006874;
+      --on-primary: #FFFFFF;
+      --primary-container: #9EEFFD;
+      --on-primary-container: #001F24;
+      --secondary-container: #CFE6EA;
+      --on-secondary-container: #0D1F22;
+    }
+
+    body[data-theme="oled"] {
+      --bg: #000000;
+      --surface: #0A0A0A;
+      --surface-variant: #161616;
+      --surface-container: #101010;
+      --outline: #282828;
+      --text: #F5F5F5;
+      --text-muted: #9E9E9E;
+    }
+    body[data-theme="oled"][data-profile-accent="rose"] {
+      --primary: #FFB3B4;
+      --on-primary: #400009;
+      --primary-container: #5E161E;
+      --on-primary-container: #FFDAD9;
+      --secondary-container: #382124;
+      --on-secondary-container: #FFDAD9;
+    }
+    body[data-theme="oled"][data-profile-accent="warm"] {
+      --primary: #FFB77C;
+      --on-primary: #2E1500;
+      --primary-container: #522B00;
+      --on-primary-container: #FFDCC1;
+      --secondary-container: #332518;
+      --on-secondary-container: #F5DEC9;
+    }
+    body[data-theme="oled"][data-profile-accent="plum"] {
+      --primary: #E7B3FF;
+      --on-primary: #270035;
+      --primary-container: #532263;
+      --on-primary-container: #F5D9FF;
+      --secondary-container: #33213A;
+      --on-secondary-container: #F5D9FF;
+    }
+    body[data-theme="oled"][data-profile-accent="teal"] {
+      --primary: #4FD8EB;
+      --on-primary: #001F24;
+      --primary-container: #004F58;
+      --on-primary-container: #9EEFFD;
+      --secondary-container: #1D3438;
+      --on-secondary-container: #9EEFFD;
+    }
+
+    body[data-theme="dark"] {
+      --bg: #151211;
+      --surface: #1F1B1A;
+      --surface-variant: #2D2725;
+      --surface-container: #25201E;
+      --outline: #453D3A;
+      --text: #F2ECE9;
+      --text-muted: #B6AAA5;
+    }
+    body[data-theme="dark"][data-profile-accent="rose"] {
+      --primary: #FFB3B4;
+      --on-primary: #5F121B;
+      --primary-container: #7E2930;
+      --on-primary-container: #FFDAD9;
+      --secondary-container: #5B3F42;
+      --on-secondary-container: #FFDAD9;
+    }
+    body[data-theme="dark"][data-profile-accent="warm"] {
+      --primary: #FFB77C;
+      --on-primary: #4D2700;
+      --primary-container: #6D3A00;
+      --on-primary-container: #FFDCC1;
+      --secondary-container: #554230;
+      --on-secondary-container: #F5DEC9;
+    }
+    body[data-theme="dark"][data-profile-accent="plum"] {
+      --primary: #E7B3FF;
+      --on-primary: #3D0A4E;
+      --primary-container: #5B2A6B;
+      --on-primary-container: #F5D9FF;
+      --secondary-container: #493650;
+      --on-secondary-container: #F5D9FF;
+    }
+    body[data-theme="dark"][data-profile-accent="teal"] {
+      --primary: #4FD8EB;
+      --on-primary: #00363D;
+      --primary-container: #004F58;
+      --on-primary-container: #9EEFFD;
+      --secondary-container: #2B454B;
+      --on-secondary-container: #9EEFFD;
+    }
+
+    body[data-theme="sage"] {
+      --bg: #F3F6F1;
+      --surface: #FFFFFF;
+      --surface-variant: #E4EBE1;
+      --surface-container: #EAEFE8;
+      --outline: #CFD9CB;
+      --text: #171D16;
+      --text-muted: #566253;
+    }
+    body[data-theme="sage"][data-profile-accent="rose"] {
+      --primary: #386A44;
+      --on-primary: #FFFFFF;
+      --primary-container: #B9F1C1;
+      --on-primary-container: #00210B;
+      --secondary-container: #D5E8D5;
+      --on-secondary-container: #101F13;
+    }
+    body[data-theme="sage"][data-profile-accent="warm"],
+    body[data-theme="sage"][data-profile-accent="plum"],
+    body[data-theme="sage"][data-profile-accent="teal"] {
+      --primary: #636116;
+      --on-primary: #FFFFFF;
+      --primary-container: #EAE78E;
+      --on-primary-container: #1E1D00;
+      --secondary-container: #E4E4C4;
+      --on-secondary-container: #1B1C08;
+    }
+
+    body[data-theme="midnight"] {
+      --bg: #0D121C;
+      --surface: #151C2B;
+      --surface-variant: #212B40;
+      --surface-container: #1A2234;
+      --outline: #32405C;
+      --text: #E6ECF8;
+      --text-muted: #9BA7C0;
+    }
+    body[data-theme="midnight"][data-profile-accent="rose"] {
+      --primary: #ADC6FF;
+      --on-primary: #002E69;
+      --primary-container: #1C4489;
+      --on-primary-container: #D8E2FF;
+      --secondary-container: #32415E;
+      --on-secondary-container: #D8E2FF;
+    }
+    body[data-theme="midnight"][data-profile-accent="warm"],
+    body[data-theme="midnight"][data-profile-accent="plum"],
+    body[data-theme="midnight"][data-profile-accent="teal"] {
+      --primary: #7CD5E2;
+      --on-primary: #00363D;
+      --primary-container: #004F58;
+      --on-primary-container: #BCEBF3;
+      --secondary-container: #2B454B;
+      --on-secondary-container: #BCEBF3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .material-symbols-rounded { font-size: 22px; vertical-align: middle; user-select: none; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      border-bottom: 1px solid var(--outline);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: var(--primary); color: var(--on-primary);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .icon-btn {
+      width: 42px; height: 42px; border-radius: var(--radius-pill);
+      border: 1px solid var(--outline); background: var(--surface); color: var(--text);
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+    }
+
+    .profile-bar {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface-variant); padding: 4px; border-radius: var(--radius-pill);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .profile-bar::-webkit-scrollbar { display: none; }
+
+    .profile-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 9px 14px; border-radius: var(--radius-pill);
+      font-family: inherit; font-size: 0.86rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; white-space: nowrap; flex: 1 0 auto;
+    }
+    .profile-btn .material-symbols-rounded { font-size: 18px; }
+    .profile-btn .sync-mini { font-size: 15px; opacity: 0.85; }
+    .profile-btn.active { background: var(--primary); color: var(--on-primary); }
+
+    .add-profile-btn {
+      width: 36px; height: 36px; border-radius: var(--radius-pill);
+      border: 1px dashed var(--outline); background: var(--surface); color: var(--primary);
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+    }
+
+    .profile-meta-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.76rem; color: var(--text-muted);
+    }
+    .privacy-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: var(--radius-pill);
+      background: var(--surface-container); border: 1px solid var(--outline);
+      font-weight: 700; color: var(--text); cursor: pointer;
+    }
+    .privacy-pill.shared {
+      background: var(--secondary-container); color: var(--on-secondary-container); border-color: transparent;
+    }
+
+    main { max-width: 760px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .tab-panel { display: none; flex-direction: column; gap: 16px; }
+    .tab-panel.active { display: flex; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--outline);
+      border-radius: var(--radius-xl); padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card-title { display: flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 700; }
+    .card-title .material-symbols-rounded { color: var(--primary); }
+    .pill-badge {
+      background: var(--primary-container); color: var(--on-primary-container);
+      font-size: 0.75rem; font-weight: 700; padding: 4px 11px; border-radius: var(--radius-pill);
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+    input, select, textarea {
+      width: 100%; background: var(--surface-container); border: 1px solid var(--outline);
+      color: var(--text); border-radius: var(--radius-md); padding: 11px 14px;
+      font-family: inherit; font-size: 0.92rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    textarea { resize: vertical; min-height: 76px; }
+
+    .toggle-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface-container); border: 1px solid var(--outline);
+      border-radius: var(--radius-lg); padding: 12px 14px;
+    }
+    .toggle-box-title { font-size: 0.88rem; font-weight: 700; }
+    .toggle-box-sub { font-size: 0.76rem; color: var(--text-muted); }
+    .switch {
+      position: relative; display: inline-block; width: 48px; height: 28px; flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: var(--surface-variant); border: 1px solid var(--outline);
+      transition: .2s; border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px;
+      background-color: var(--text-muted); transition: .2s; border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--primary); border-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(20px); background-color: var(--on-primary); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .btn {
+      border: none; border-radius: var(--radius-pill); padding: 12px 18px;
+      font-family: inherit; font-size: 0.9rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .btn-outline { background: transparent; border: 1px solid var(--outline); color: var(--text); }
+    .btn-danger { background: rgba(198, 40, 40, 0.14); border: 1px solid rgba(198, 40, 40, 0.45); color: #EF9A9A; }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+
+    .link-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.76rem; font-weight: 700; color: var(--primary);
+      text-decoration: none; padding: 4px 10px; border-radius: var(--radius-pill);
+      background: var(--primary-container);
+    }
+
+    .test-result {
+      font-size: 0.78rem; font-weight: 700; padding: 8px 12px;
+      border-radius: var(--radius-md); display: none;
+    }
+    .test-result.ok { display: block; background: rgba(46, 125, 50, 0.18); color: #81C784; border: 1px solid #2E7D32; }
+    .test-result.err { display: block; background: rgba(198, 40, 40, 0.18); color: #EF9A9A; border: 1px solid #C62828; }
+
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .item-row {
+      background: var(--surface-container); border: 1px solid var(--outline);
+      border-radius: var(--radius-lg); padding: 12px 14px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .item-main { display: flex; flex-direction: column; gap: 3px; }
+    .item-title { font-weight: 700; font-size: 0.94rem; }
+    .item-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mini-icon-btn {
+      width: 34px; height: 34px; border-radius: var(--radius-pill);
+      border: 1px solid var(--outline); background: var(--surface); color: var(--text);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .mini-icon-btn .material-symbols-rounded { font-size: 18px; }
+
+    .ai-card {
+      background: var(--surface-container); border: 1px solid var(--primary);
+      border-radius: var(--radius-lg); padding: 15px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .ai-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .ai-price {
+      background: var(--primary-container); color: var(--on-primary-container);
+      font-weight: 800; font-size: 0.82rem; padding: 4px 10px; border-radius: var(--radius-pill); white-space: nowrap;
+    }
+    .ai-reason { font-size: 0.85rem; color: var(--text-muted); }
+
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--surface); border-top: 1px solid var(--outline);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-inner { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .nav-item {
+      border: none; background: transparent; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 4px; border-radius: var(--radius-lg); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .nav-item .nav-pill { padding: 4px 16px; border-radius: var(--radius-pill); }
+    .nav-item.active { color: var(--text); }
+    .nav-item.active .nav-pill { background: var(--primary-container); color: var(--on-primary-container); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 50;
+      display: none; align-items: flex-end; justify-content: center; padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 640px; max-height: 90dvh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--outline);
+      border-radius: var(--radius-xl); padding: 20px; display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .skin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .skin-option {
+      border: 2px solid var(--outline); background: var(--surface-container); color: var(--text);
+      border-radius: var(--radius-lg); padding: 12px; display: flex; align-items: center; gap: 10px;
+      cursor: pointer; text-align: left; font-family: inherit; font-weight: 700; font-size: 0.86rem;
+    }
+    .skin-option.active { border-color: var(--primary); background: var(--primary-container); color: var(--on-primary-container); }
+    .skin-swatch { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.4); flex-shrink: 0; }
+
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: var(--bg); padding: 10px 16px;
+      border-radius: var(--radius-lg); font-size: 0.8rem; font-weight: 700;
+      max-width: min(92vw, 460px); text-align: center;
+      z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    .spinner {
+      width: 18px; height: 18px; border: 2.5px solid currentColor;
+      border-bottom-color: transparent; border-radius: 50%; display: inline-block; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body data-profile-accent="rose" data-theme="oled">
+
+  <div id="lockScreen" style="position:fixed;inset:0;z-index:9999;background:var(--bg, #000000);display:flex;align-items:center;justify-content:center;padding:24px;">
+    <div style="width:100%;max-width:340px;background:var(--surface, #121212);border:1px solid var(--primary, #8F4E00);border-radius:24px;padding:26px 20px;text-align:center;color:var(--text, #FFFFFF);">
+      <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--primary, #8F4E00);font-weight:700;margin-bottom:6px;">
+        Accesso Riservato
+      </div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:6px;">Regalo Perfetto</div>
+      <div style="font-size:12px;color:var(--text-muted, #9AA4AE);margin-bottom:16px;">Inserisci il PIN o la password</div>
+
+      <input id="lockPassInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Password / PIN"
+        style="width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid var(--primary, #8F4E00);background:var(--bg, #000000);color:var(--text, #FFFFFF);font-size:16px;text-align:center;outline:none;margin-bottom:12px;" />
+
+      <button id="lockUnlockBtn" type="button"
+        style="width:100%;padding:12px 16px;border-radius:999px;border:none;background:var(--primary, #8F4E00);color:var(--on-primary, #FFFFFF);font-size:14px;font-weight:700;cursor:pointer;">
+        Sblocca
+      </button>
+
+      <div id="lockErrorMsg" style="min-height:18px;margin-top:10px;font-size:12px;color:var(--primary, #8F4E00);"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Salvato!</div>
+
+  <header>
+    <div class="header-inner">
+      <div class="top-row">
+        <div class="brand">
+          <div class="brand-badge">
+            <span class="material-symbols-rounded">featured_seasonal_and_gifts</span>
+          </div>
+          <div>
+            <h1>Regalo Perfetto</h1>
+            <p id="headerSubtitle">Profilo attivo: Giulia</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="quickSyncBtn" aria-label="Sincronizza ora" title="Sincronizza liste condivise">
+            <span class="material-symbols-rounded">sync</span>
+          </button>
+          <button class="icon-btn" id="openSettingsBtn" aria-label="Impostazioni">
+            <span class="material-symbols-rounded">settings</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="profile-bar" id="profileBar" role="tablist"></div>
+
+      <div class="profile-meta-strip">
+        <button class="privacy-pill" id="toggleProfileShareBtn" type="button" title="Cambia stato sincronizzazione per questo profilo">
+          <span class="material-symbols-rounded" id="profileSyncIcon" style="font-size:15px;">lock</span>
+          <span id="profileSyncLabel">Privato (solo dispositivo)</span>
+        </button>
+        <button class="btn btn-outline btn-sm" id="editCurrentProfileBtn" type="button" style="padding:4px 10px;font-size:0.74rem;">
+          <span class="material-symbols-rounded" style="font-size:15px;">edit</span>
+          <span>Modifica persona</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: CONSIGLI IA + IMMINENTI -->
+    <section class="tab-panel active" id="tab-ai">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="material-symbols-rounded">auto_awesome</span>
+            <span>Consulente Regali IA</span>
+          </div>
+          <span class="pill-badge" id="activeEngineBadge">Motore Locale</span>
+        </div>
+        <p class="item-sub" id="aiContextInfo">
+          Analizza personalità, passioni, oggetti già posseduti e storico regali.
+        </p>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="aiOccasion">Occasione</label>
+            <select id="aiOccasion">
+              <option value="Natale">Natale</option>
+              <option value="Compleanno">Compleanno</option>
+              <option value="Festa della Mamma">Festa della Mamma</option>
+              <option value="Festa del Papà">Festa del Papà</option>
+              <option value="Anniversario">Anniversario</option>
+              <option value="Pensiero a sorpresa">Pensiero a sorpresa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aiBudget">Budget massimo (€)</label>
+            <input type="number" id="aiBudget" value="60" min="5" step="5" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="aiTiming">Quando serve il regalo?</label>
+            <select id="aiTiming">
+              <option value="Subito / entro pochi giorni">Subito / entro pochi giorni</option>
+              <option value="Tra 2-3 settimane">Tra 2-3 settimane</option>
+              <option value="Tra oltre 1 mese">Tra oltre 1 mese</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aiNote">Vincolo o idea extra (opzionale)</label>
+            <input type="text" id="aiNote" placeholder="Es. fatto a mano, esperienza, utile..." />
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="generateIdeasBtn" type="button">
+          <span class="material-symbols-rounded">psychology</span>
+          <span>Genera 4 idee su misura</span>
+        </button>
+      </div>
+
+      <div id="aiResultsContainer" class="item-list"></div>
+
+      <div id="aiMoreActionsRow" style="display:none; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="randomizeIdeasBtn" style="flex:1;" type="button">
+          <span class="material-symbols-rounded">casino</span>
+          <span>Randomizza 4 nuove idee</span>
+        </button>
+        <button class="btn btn-tonal" id="generateMoreIdeasBtn" style="flex:1;" type="button">
+          <span class="material-symbols-rounded">autorenew</span>
+          <span>Aggiungi altre 4</span>
+        </button>
+        <button class="btn btn-outline" id="clearAiIdeasBtn" type="button">
+          <span class="material-symbols-rounded">delete_sweep</span>
+          <span>Svuota</span>
+        </button>
+      </div>
+
+      <!-- Regali Imminenti per festività imminente -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="material-symbols-rounded">event_upcoming</span>
+            <span>Regali Imminenti (Festività In Arrivo)</span>
+          </div>
+          <span class="pill-badge" id="imminentiCount">0</span>
+        </div>
+        <div class="row-2">
+          <input type="text" id="newImmGift" placeholder="Regalo in arrivo / scelto..." />
+          <input type="text" id="newImmOccasion" placeholder="Festività (es. Natale)" />
+        </div>
+        <div class="row-2">
+          <input type="number" id="newImmPrice" placeholder="Budget / Prezzo (€)" min="0" step="1" />
+          <input type="text" id="newImmNote" placeholder="Nota rapida (opz.)" />
+        </div>
+        <button class="btn btn-tonal" id="addImmBtn" type="button">
+          <span class="material-symbols-rounded">add_task</span>
+          <span>Aggiungi a Imminenti</span>
+        </button>
+        <div class="item-list" id="imminentiList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROFILO & WISH LIST -->
+    <section class="tab-panel" id="tab-profile">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="material-symbols-rounded">person_heart</span>
+            <span id="personalityTitle">Personalità & Stile</span>
+          </div>
+          <span class="pill-badge" id="personalityModeBadge">Profilo</span>
+        </div>
+
+        <div id="ageInfoBox" style="display:none; background: var(--surface-container); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--outline);">
+          <div style="font-size: 0.85rem; font-weight: 700;" id="computedAgeText">Età attuale</div>
+          <div class="item-sub" id="birthDateSub">Data di nascita • L'agente adatta i consigli alla fase evolutiva aggiornata.</div>
+        </div>
+
+        <div class="field">
+          <label for="personalityTraits">Tratti caratteriali, gusti e sensibilità</label>
+          <textarea id="personalityTraits"></textarea>
+        </div>
+
+        <div class="field" id="evolutionField" style="display:none;">
+          <label for="evolutionPhase">Fase di crescita / note evolutive (opzionale)</label>
+          <textarea id="evolutionPhase"></textarea>
+        </div>
+
+        <button class="btn btn-primary" id="savePersonalityBtn" type="button">
+          <span class="material-symbols-rounded">save</span>
+          <span>Salva profilo</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="material-symbols-rounded">bookmark_heart</span>
+            <span>Wish List (Regali Futuri Possibili)</span>
+          </div>
+          <span class="pill-badge" id="wishesCount">0</span>
+        </div>
+        <p class="item-sub">Tutti i desideri e le idee non ancora prese restano qui e sono visibili anche su Watch.</p>
+
+        <div class="row-2">
+          <input type="text" id="newWishTitle" placeholder="Nuovo desiderio nella Wish List..." />
+          <input type="text" id="newWishNote" placeholder="Dettaglio / occasione futura (opz.)" />
+        </div>
+        <button class="btn btn-tonal" id="addWishBtn" type="button">
+          <span class="material-symbols-rounded">add</span>
+          <span>Aggiungi alla Wish List</span>
+        </button>
+
+        <div class="item-list" id="wishesList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GIÀ POSSEDUTO -->
+    <section class="tab-panel" id="tab-owned">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="material-symbols-rounded">inventory_2</span>
+            <span>Già Posseduto (Anti-Doppioni)</span>
+          </div>
+          <span class="pill-badge" id="ownedCount">0</span>
+        </div>
+        <div class="row-2">
+          <input type="text" id="newOwnedTitle" placeholder="Oggetto / gioco / collezione già posseduta..." />
+          <input type="text" id="newOwnedCategory" placeholder="Categoria (es. Tè, Libri, Giochi...)" />
+        </div>
+        <button class="btn btn-primary" id="addOwnedBtn" type="button">
+          <span class="material-symbols-rounded">add_circle</span>
+          <span>Aggiungi all'inventario</span>
+        </button>
+        <div class="item-list" id="ownedList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STORICO REGALI FATTI -->
+    <section class="tab-panel" id="tab-history">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="material-symbols-rounded">history</span>
+            <span>Regali Già Fatti</span>
+          </div>
+          <span class="pill-badge" id="historyTotalBadge">Totale: 0 €</span>
+        </div>
+        <div class="row-2">
+          <input type="text" id="newHistGift" placeholder="Cosa hai regalato?" />
+          <input type="text" id="newHistOccasion" placeholder="Occasione (es. Natale 2025)" />
+        </div>
+        <div class="row-2">
+          <input type="number" id="newHistPrice" placeholder="Spesa (€)" min="0" step="1" />
+          <select id="newHistRating">
+            <option value="Adorato ★★★★★">Adorato ★★★★★</option>
+            <option value="Molto apprezzato ★★★★">Molto apprezzato ★★★★</option>
+            <option value="Buono ★★★">Buono ★★★</option>
+            <option value="Poco usato ★★">Poco usato ★★</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="addHistoryBtn" type="button">
+          <span class="material-symbols-rounded">check_circle</span>
+          <span>Registra regalo fatto</span>
+        </button>
+        <div class="item-list" id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-item active" data-tab="tab-ai" type="button">
+        <div class="nav-pill"><span class="material-symbols-rounded">auto_awesome</span></div>
+        <span>Consigli</span>
+      </button>
+      <button class="nav-item" data-tab="tab-profile" type="button">
+        <div class="nav-pill"><span class="material-symbols-rounded">bookmark_heart</span></div>
+        <span>Wish List</span>
+      </button>
+      <button class="nav-item" data-tab="tab-owned" type="button">
+        <div class="nav-pill"><span class="material-symbols-rounded">inventory_2</span></div>
+        <span>Posseduti</span>
+      </button>
+      <button class="nav-item" data-tab="tab-history" type="button">
+        <div class="nav-pill"><span class="material-symbols-rounded">history</span></div>
+        <span>Storico</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PERSON MODAL (ADD / EDIT) -->
+  <div class="modal-backdrop" id="personModal">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="material-symbols-rounded">person_add</span>
+          <span id="personModalTitle">Aggiungi persona</span>
+        </div>
+        <button class="mini-icon-btn" id="closePersonModalBtn" type="button">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="personNameInput">Nome o gruppo</label>
+        <input type="text" id="personNameInput" placeholder="Es. Giulia, Emily, Mamma, Suoceri..." />
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="personIconSelect">Icona profilo</label>
+          <select id="personIconSelect">
+            <option value="favorite">Cuore (Partner / Persona cara)</option>
+            <option value="child_care">Bambino / Figlia</option>
+            <option value="elderly">Genitori / Nonni / Suoceri</option>
+            <option value="person">Persona generica</option>
+            <option value="groups">Coppia / Famiglia</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="personAccentSelect">Colore accento</label>
+          <select id="personAccentSelect">
+            <option value="rose">Rosa / Bordeaux</option>
+            <option value="warm">Ambra / Caldo</option>
+            <option value="plum">Prugna</option>
+            <option value="teal">Ottanio</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="personBirthInput">Data di nascita (opzionale, utile per bambini o età)</label>
+        <input type="date" id="personBirthInput" />
+      </div>
+
+      <div class="field">
+        <label for="personTraitsInput">Personalità, gusti e note iniziali</label>
+        <textarea id="personTraitsInput" placeholder="Es. Ama la lettura, cucina, passioni, stile..."></textarea>
+      </div>
+
+      <div class="toggle-box">
+        <div>
+          <div class="toggle-box-title">Sincronizza su JSONBin (condiviso con il partner)</div>
+          <div class="toggle-box-sub">Disattivalo per tenere la scheda privata solo su questo telefono (es. regali al partner).</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="personSharedToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="savePersonBtn" style="flex:1;" type="button">
+          <span class="material-symbols-rounded">check</span>
+          <span>Salva persona</span>
+        </button>
+        <button class="btn btn-danger" id="deletePersonBtn" style="display:none;" type="button">
+          <span class="material-symbols-rounded">delete</span>
+          <span>Elimina</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="material-symbols-rounded">tune</span>
+          <span>Impostazioni App, Watch & IA</span>
+        </div>
+        <button class="mini-icon-btn" id="closeSettingsBtn" type="button">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <div class="field">
+        <label>Colore Skin & Tema</label>
+        <div class="skin-grid">
+          <button class="skin-option" data-skin="oled" type="button">
+            <span class="skin-swatch" style="background:#000000;"></span>
+            <span>Nero OLED</span>
+          </button>
+          <button class="skin-option" data-skin="dark" type="button">
+            <span class="skin-swatch" style="background:#1F1B1A;"></span>
+            <span>Scuro Grafite</span>
+          </button>
+          <button class="skin-option" data-skin="light" type="button">
+            <span class="skin-swatch" style="background:#FAF7F5;"></span>
+            <span>Chiaro Caldo</span>
+          </button>
+          <button class="skin-option" data-skin="sage" type="button">
+            <span class="skin-swatch" style="background:#386A44;"></span>
+            <span>Salvia Botanica</span>
+          </button>
+          <button class="skin-option" data-skin="midnight" type="button">
+            <span class="skin-swatch" style="background:#0D121C;"></span>
+            <span>Blu Notte</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="aiProviderSelect">Motore IA Attivo</label>
+        <select id="aiProviderSelect">
+          <option value="gemini">Google Gemini (Tier Gratuito)</option>
+          <option value="groq">Groq Cloud (Tier Gratuito Ultra-Veloce)</option>
+          <option value="local">Motore Smart Offline (Senza API Key)</option>
+        </select>
+      </div>
+
+      <!-- Gemini API Settings -->
+      <div class="card" style="padding: 14px; gap: 10px; background: var(--surface-container);">
+        <div class="card-title" style="font-size: 0.9rem;">
+          <span class="material-symbols-rounded">auto_awesome</span>
+          <span>Google Gemini API</span>
+        </div>
+        <div class="field">
+          <label for="geminiKeyInput">Codice API Gemini</label>
+          <input type="password" id="geminiKeyInput" placeholder="Inserisci codice API Gemini" />
+        </div>
+        <button class="btn btn-tonal btn-sm" id="testGeminiBtn" type="button">
+          <span class="material-symbols-rounded" style="font-size:16px;">science</span>
+          <span>Testa API Gemini</span>
+        </button>
+        <div class="test-result" id="geminiTestResult"></div>
+      </div>
+
+      <!-- Groq API Settings -->
+      <div class="card" style="padding: 14px; gap: 10px; background: var(--surface-container);">
+        <div class="card-title" style="font-size: 0.9rem;">
+          <span class="material-symbols-rounded">bolt</span>
+          <span>Groq API</span>
+        </div>
+        <div class="field">
+          <label for="groqKeyInput">Codice API Groq</label>
+          <input type="password" id="groqKeyInput" placeholder="Inserisci codice API Groq" />
+        </div>
+        <button class="btn btn-tonal btn-sm" id="testGroqBtn" type="button">
+          <span class="material-symbols-rounded" style="font-size:16px;">science</span>
+          <span>Testa API Groq</span>
+        </button>
+        <div class="test-result" id="groqTestResult"></div>
+      </div>
+
+      <!-- JSONBin Sync Settings + Link + Test -->
+      <div class="card" style="padding: 14px; gap: 10px; background: var(--surface-container);">
+        <div class="card-header" style="padding:0;">
+          <div class="card-title" style="font-size: 0.9rem;">
+            <span class="material-symbols-rounded">sync</span>
+            <span>JSONBin.io (Sync Condiviso & Watch)</span>
+          </div>
+          <a class="link-chip" href="https://jsonbin.io/app/bins" target="_blank" rel="noopener noreferrer">
+            <span>JSONBin</span>
+            <span class="material-symbols-rounded" style="font-size:15px;">open_in_new</span>
+          </a>
+        </div>
+        <p class="item-sub">Solo i profili con sincronizzazione attiva vengono inviati e uniti su JSONBin. I profili privati restano solo qui.</p>
+        <div class="field">
+          <label for="jsonbinIdInput">JSONBin Bin ID</label>
+          <input type="text" id="jsonbinIdInput" placeholder="Es. 6751a2b3acd3cb34a8b..." />
+        </div>
+        <div class="field">
+          <label for="jsonbinKeyInput">JSONBin X-Master-Key</label>
+          <input type="password" id="jsonbinKeyInput" placeholder="$2a$10$..." />
+        </div>
+        <div class="row-2">
+          <button class="btn btn-tonal btn-sm" id="testJsonbinBtn" type="button">
+            <span class="material-symbols-rounded" style="font-size:16px;">science</span>
+            <span>Testa Connessione Bin</span>
+          </button>
+          <button class="btn btn-outline btn-sm" id="syncNowBtn" type="button">
+            <span class="material-symbols-rounded" style="font-size:16px;">cloud_sync</span>
+            <span>Sync Ora</span>
+          </button>
+        </div>
+        <div class="test-result" id="jsonbinTestResult"></div>
+      </div>
+
+      <button class="btn btn-primary" id="saveSettingsBtn" type="button">
+        <span class="material-symbols-rounded">check</span>
+        <span>Salva impostazioni</span>
+      </button>
+
+      <div class="row-2">
+        <button class="btn btn-outline btn-sm" id="exportJsonBtn" type="button">
+          <span class="material-symbols-rounded">download</span>
+          <span>Esporta Backup JSON</span>
+        </button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          <span class="material-symbols-rounded">upload</span>
+          <span>Importa JSON</span>
+          <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const STORAGE_KEY = 'regalo_perfetto_data_v4';
+    const LEGACY_STORAGE_KEY = 'regalo_perfetto_data_v3';
+    const SETTINGS_KEY = 'regalo_perfetto_settings_v3';
+
+    function makeProfile({
+      id,
+      name,
+      icon = 'person',
+      accent = 'rose',
+      birthDate = '',
+      sharedWithPartner = false,
+      traits = '',
+      evolution = '',
+      imminenti = [],
+      wishes = [],
+      owned = [],
+      history = []
+    }) {
+      return {
+        id,
+        name,
+        icon,
+        accent,
+        birthDate,
+        sharedWithPartner: Boolean(sharedWithPartner),
+        traits,
+        evolution,
+        updatedAt: new Date().toISOString(),
+        imminenti,
+        wishes,
+        owned,
+        history
+      };
+    }
+
+    function createDefaultMultiData() {
+      return {
+        activeProfileId: 'giulia',
+        profiles: [
+          makeProfile({
+            id: 'giulia',
+            name: 'Giulia',
+            icon: 'favorite',
+            accent: 'rose',
+            sharedWithPartner: false,
+            traits: "Sensibile, creativa e attenta ai dettagli artigianali. Ama i momenti di relax tranquilli, gli oggetti curati e i pensieri personalizzati.",
+            evolution: "",
+            imminenti: [
+              { id: 101, gift: "Miscela tè invernale & infusore in vetro", occasion: "Natale", price: 28, note: "Pronto per le feste" }
+            ],
+            wishes: [
+              { id: 1, title: "Teiera in ghisa smaltata compatta", note: "Wish list futura" },
+              { id: 2, title: "Set acquerelli botanici & blocco carta cotone", note: "Wish list futura" }
+            ],
+            owned: [
+              { id: 1, title: "Scatola porta-tè in legno pirografata", category: "Tè & Casa" },
+              { id: 2, title: "Collezione di tazze e teiere", category: "Collezioni" }
+            ],
+            history: [
+              { id: 1, gift: "Scatola del tè in legno personalizzata", occasion: "Natale", price: 35, rating: "Adorato ★★★★★" }
+            ]
+          }),
+          makeProfile({
+            id: 'emily',
+            name: 'Emily',
+            icon: 'child_care',
+            accent: 'warm',
+            birthDate: '2023-11-15',
+            sharedWithPartner: true,
+            traits: "Curiosa, vivace, ama il movimento all'aria aperta, le storie illustrate, gli animali e le atmosfere da principessa.",
+            evolution: "Fase 3 anni: grande sviluppo del linguaggio e del gioco simbolico, equilibrio su bici senza pedali, prime attività manuali.",
+            imminenti: [
+              { id: 201, gift: "Libro illustrato natalizio con animali del bosco", occasion: "Natale", price: 18, note: "Da leggere insieme" }
+            ],
+            wishes: [
+              { id: 1, title: "Set gioco simbolico / piccolo teatro o cucina in legno", note: "Wish list futura" },
+              { id: 2, title: "Mantello da principessa / esploratrice", note: "Wish list futura" }
+            ],
+            owned: [
+              { id: 1, title: "Bici senza pedali (balance bike)", category: "Sport & Aria aperta" },
+              { id: 2, title: "Slittino per la neve", category: "Inverno" }
+            ],
+            history: [
+              { id: 1, gift: "Festa e giochi a tema principesse (3° compleanno)", occasion: "Compleanno", price: 80, rating: "Adorato ★★★★★" }
+            ]
+          })
+        ]
+      };
+    }
+
+    function migrateOrLoadData() {
+      const v4Raw = localStorage.getItem(STORAGE_KEY);
+      if (v4Raw) {
+        try {
+          const parsed = JSON.parse(v4Raw);
+          if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+            return parsed;
+          }
+        } catch {}
+      }
+
+      const v3Raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (v3Raw) {
+        try {
+          const v3 = JSON.parse(v3Raw);
+          const base = createDefaultMultiData();
+          if (v3.giulia) {
+            base.profiles[0] = {
+              ...base.profiles[0],
+              ...v3.giulia,
+              id: 'giulia',
+              name: 'Giulia',
+              icon: 'favorite',
+              accent: 'rose',
+              sharedWithPartner: false,
+              updatedAt: new Date().toISOString()
+            };
+          }
+          if (v3.emily) {
+            base.profiles[1] = {
+              ...base.profiles[1],
+              ...v3.emily,
+              id: 'emily',
+              name: 'Emily',
+              icon: 'child_care',
+              accent: 'warm',
+              birthDate: v3.emily.birthDate || '2023-11-15',
+              sharedWithPartner: true,
+              updatedAt: new Date().toISOString()
+            };
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(base));
+          return base;
+        } catch {}
+      }
+
+      const fresh = createDefaultMultiData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+
+    const defaultSettings = {
+      skin: 'oled',
+      aiProvider: 'gemini',
+      geminiKey: '',
+      geminiModel: 'auto',
+      groqKey: '',
+      groqModel: 'auto',
+      jsonbinId: '',
+      jsonbinKey: ''
+    };
+
+    let appData = migrateOrLoadData();
+    let appSettings = { ...defaultSettings, ...(JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}) };
+    let sessionProposedTitles = [];
+    let batchCounter = 0;
+    let editingPersonId = null;
+
+    function getCurrentProfile() {
+      let p = appData.profiles.find(x => x.id === appData.activeProfileId);
+      if (!p) {
+        p = appData.profiles[0];
+        appData.activeProfileId = p.id;
+      }
+      p.imminenti = p.imminenti || [];
+      p.wishes = p.wishes || [];
+      p.owned = p.owned || [];
+      p.history = p.history || [];
+      return p;
+    }
+
+    function saveData(touchCurrent = true) {
+      if (touchCurrent) {
+        getCurrentProfile().updatedAt = new Date().toISOString();
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    function saveSettings() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function computeAgeFromDate(dateStr) {
+      if (!dateStr) return null;
+      const birth = new Date(`${dateStr}T00:00:00`);
+      if (Number.isNaN(birth.getTime())) return null;
+      const now = new Date();
+      let years = now.getFullYear() - birth.getFullYear();
+      let months = now.getMonth() - birth.getMonth();
+      if (now.getDate() < birth.getDate()) months--;
+      if (months < 0) { years--; months += 12; }
+      if (years < 0) return null;
+      if (years === 0) return `${months} mesi`;
+      return `${years} anni e ${months} mesi`;
+    }
+
+    function formatDateIt(dateStr) {
+      if (!dateStr) return '';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function applySkin(skin) {
+      document.body.setAttribute('data-theme', skin);
+      const p = getCurrentProfile();
+      document.body.setAttribute('data-profile-accent', p.accent || 'rose');
+      const themeColors = {
+        oled: '#000000',
+        dark: '#151211',
+        light: p.accent === 'warm' ? '#8F4E00' : '#9C4146',
+        sage: '#386A44',
+        midnight: '#0D121C'
+      };
+      document.getElementById('metaThemeColor').setAttribute('content', themeColors[skin] || '#000000');
+      document.querySelectorAll('.skin-option').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.skin === skin);
+      });
+    }
+
+    function updateEngineBadge() {
+      const badge = document.getElementById('activeEngineBadge');
+      if (appSettings.aiProvider === 'gemini' && appSettings.geminiKey.trim()) {
+        badge.textContent = 'Google Gemini';
+      } else if (appSettings.aiProvider === 'groq' && appSettings.groqKey.trim()) {
+        badge.textContent = 'Groq';
+      } else {
+        badge.textContent = 'Motore Smart Locale';
+      }
+    }
+
+    function serializeSharedProfile(p) {
+      return {
+        id: p.id,
+        name: p.name,
+        icon: p.icon || 'person',
+        accent: p.accent || 'rose',
+        birthDate: p.birthDate || '',
+        sharedWithPartner: true,
+        traits: p.traits || '',
+        evolution: p.evolution || '',
+        updatedAt: p.updatedAt || new Date().toISOString(),
+        imminenti: p.imminenti || [],
+        wishes: p.wishes || [],
+        owned: p.owned || [],
+        history: p.history || []
+      };
+    }
+
+    function buildJsonBinPayload() {
+      const sharedProfiles = appData.profiles
+        .filter(p => p.sharedWithPartner)
+        .map(serializeSharedProfile);
+
+      const giuliaShared = sharedProfiles.find(p => p.id === 'giulia');
+      const emilyShared = sharedProfiles.find(p => p.id === 'emily');
+
+      const toWatchFormat = (p) => p ? ({
+        imminenti: (p.imminenti || []).map(i => ({
+          title: i.gift || i.title || '',
+          occasion: i.occasion || '',
+          price: Number(i.price) || 0,
+          note: i.note || ''
+        })),
+        wishlist: (p.wishes || []).map(w => ({
+          title: w.title || '',
+          note: w.note || ''
+        }))
+      }) : ({ imminenti: [], wishlist: [] });
+
+      return {
+        updatedAt: new Date().toISOString(),
+        sharedProfiles,
+        giulia: toWatchFormat(giuliaShared),
+        emily: toWatchFormat(emilyShared)
+      };
+    }
+
+    function mergeRemoteSharedProfiles(remoteRecord) {
+      const remoteList = Array.isArray(remoteRecord?.sharedProfiles) ? remoteRecord.sharedProfiles : [];
+      if (!remoteList.length) return false;
+
+      let changed = false;
+      const localPrivateProfiles = appData.profiles.filter(p => !p.sharedWithPartner);
+      const localSharedById = new Map(
+        appData.profiles.filter(p => p.sharedWithPartner).map(p => [p.id, p])
+      );
+
+      const mergedSharedMap = new Map(localSharedById);
+
+      remoteList.forEach(rem => {
+        if (!rem || !rem.id || !rem.name) return;
+        const local = localSharedById.get(rem.id);
+        if (!local) {
+          mergedSharedMap.set(rem.id, serializeSharedProfile(rem));
+          changed = true;
+        } else {
+          const remTime = new Date(rem.updatedAt || 0).getTime();
+          const locTime = new Date(local.updatedAt || 0).getTime();
+          if (remTime > locTime) {
+            mergedSharedMap.set(rem.id, serializeSharedProfile(rem));
+            changed = true;
+          }
+        }
+      });
+
+      if (changed) {
+        const orderedShared = Array.from(mergedSharedMap.values());
+        appData.profiles = [...orderedShared, ...localPrivateProfiles];
+        if (!appData.profiles.some(p => p.id === appData.activeProfileId)) {
+          appData.activeProfileId = appData.profiles[0]?.id || 'giulia';
+        }
+        saveData(false);
+      }
+      return changed;
+    }
+
+    async function syncWithJsonBin({ pullFirst = true, pushAfter = true, silent = false } = {}) {
+      const binId = (appSettings.jsonbinId || '').trim();
+      const masterKey = (appSettings.jsonbinKey || '').trim();
+      if (!binId || !masterKey) {
+        if (!silent) showToast('Inserisci Bin ID e Key JSONBin nelle Impostazioni');
+        return;
+      }
+      try {
+        let pulledNew = false;
+        if (pullFirst) {
+          const getRes = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`, {
+            headers: { 'X-Master-Key': masterKey }
+          });
+          if (getRes.ok) {
+            const getJson = await getRes.json();
+            pulledNew = mergeRemoteSharedProfiles(getJson?.record);
+            if (pulledNew) renderProfile();
+          }
+        }
+
+        if (pushAfter) {
+          const putRes = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Master-Key': masterKey
+            },
+            body: JSON.stringify(buildJsonBinPayload())
+          });
+          if (!putRes.ok) throw new Error('JSONBin HTTP error');
+        }
+
+        if (!silent) {
+          showToast(pulledNew ? 'Sincronizzato e aggiornato!' : 'Liste condivise sincronizzate!');
+        }
+      } catch {
+        if (!silent) showToast('Errore sincronizzazione JSONBin');
+      }
+    }
+
+    function maybeAutoSync(profile) {
+      if (profile && profile.sharedWithPartner && appSettings.jsonbinId && appSettings.jsonbinKey) {
+        syncWithJsonBin({ pullFirst: true, pushAfter: true, silent: true });
+      }
+    }
+
+    function setTestBadge(elId, ok, text) {
+      const el = document.getElementById(elId);
+      el.className = `test-result ${ok ? 'ok' : 'err'}`;
+      el.textContent = text;
+    }
+
+    async function fetchAvailableGeminiModels(key) {
+      const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`;
+      const res = await fetch(listUrl);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => m.name.replace(/^models\//, ''));
+    }
+
+    async function callGeminiSingleModel(key, model, promptText, temp, jsonMode) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+      const body = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: { temperature: temp }
+      };
+      if (jsonMode) body.generationConfig.responseMimeType = "application/json";
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try { const j = await res.json(); if (j.error?.message) detail += `: ${j.error.message}`; } catch {}
+        throw new Error(detail);
+      }
+      const data = await res.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      return { text, modelUsed: model };
+    }
+
+    async function callGeminiApi(key, preferredModel, promptText, temp = 0.85, jsonMode = true) {
+      const candidates = [];
+      if (preferredModel && preferredModel !== 'auto') {
+        candidates.push(preferredModel);
+      }
+      const fallbackOrder = [
+        'gemini-3.5-flash-lite',
+        'gemini-3.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.5-flash',
+        'gemini-2.0-flash',
+        'gemini-flash-latest'
+      ];
+      for (const m of fallbackOrder) {
+        if (!candidates.includes(m)) candidates.push(m);
+      }
+      try {
+        const listed = await fetchAvailableGeminiModels(key);
+        for (const m of listed) {
+          if (!candidates.includes(m) && !m.includes('image') && !m.includes('audio') && !m.includes('tts')) {
+            candidates.push(m);
+          }
+        }
+      } catch {}
+
+      let lastErr = null;
+      for (const m of candidates) {
+        try {
+          return await callGeminiSingleModel(key, m, promptText, temp, jsonMode);
+        } catch (err) {
+          lastErr = err;
+          const msg = String(err.message || '');
+          if (
+            msg.includes('404') ||
+            msg.includes('no longer available') ||
+            msg.includes('NOT_FOUND') ||
+            msg.includes('503') ||
+            msg.includes('high demand') ||
+            msg.includes('UNAVAILABLE') ||
+            msg.includes('429')
+          ) {
+            await new Promise(r => setTimeout(r, 350));
+            continue;
+          }
+          throw err;
+        }
+      }
+      throw lastErr || new Error('Nessun modello Gemini disponibile');
+    }
+
+    async function resolveGroqModel(key, preferredModel) {
+      if (preferredModel && preferredModel !== 'auto') return preferredModel;
+      const res = await fetch('https://api.groq.com/openai/v1/models', {
+        headers: { 'Authorization': `Bearer ${key}` }
+      });
+      if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try { const j = await res.json(); if (j.error?.message) detail += `: ${j.error.message}`; } catch {}
+        throw new Error(detail);
+      }
+      const data = await res.json();
+      const ids = (data.data || []).map(m => m.id);
+      const priority = [
+        'llama-3.3-70b-versatile',
+        'meta-llama/llama-4-scout-17b-16e-instruct',
+        'llama-3.1-8b-instant',
+        'openai/gpt-oss-20b'
+      ];
+      for (const p of priority) {
+        if (ids.includes(p)) return p;
+      }
+      const anyChat = ids.find(id => !id.includes('whisper') && !id.includes('guard') && !id.includes('tts'));
+      if (anyChat) return anyChat;
+      throw new Error('Nessun modello chat attivo su Groq per questa chiave');
+    }
+
+    async function callGroqApi(key, preferredModel, promptText, temp = 0.85) {
+      const model = await resolveGroqModel(key, preferredModel);
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${key}`
+        },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'user', content: promptText }],
+          temperature: temp
+        })
+      });
+      if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try { const j = await res.json(); if (j.error?.message) detail += `: ${j.error.message}`; } catch {}
+        throw new Error(detail);
+      }
+      const data = await res.json();
+      const text = data.choices?.[0]?.message?.content || '';
+      return { text, modelUsed: model };
+    }
+
+    document.getElementById('testGeminiBtn').addEventListener('click', async () => {
+      const key = document.getElementById('geminiKeyInput').value.trim();
+      if (!key) {
+        setTestBadge('geminiTestResult', false, 'Inserisci prima una API Key Gemini');
+        return;
+      }
+      setTestBadge('geminiTestResult', true, 'Verifica modelli e connessione in corso...');
+      try {
+        await callGeminiApi(key, 'auto', 'Rispondi solo OK', 0.2, false);
+        setTestBadge('geminiTestResult', true, 'API Gemini funzionante! Premi Salva impostazioni.');
+      } catch (e) {
+        setTestBadge('geminiTestResult', false, `Errore Gemini: ${e.message}`);
+      }
+    });
+
+    document.getElementById('testGroqBtn').addEventListener('click', async () => {
+      const key = document.getElementById('groqKeyInput').value.trim();
+      if (!key) {
+        setTestBadge('groqTestResult', false, 'Inserisci prima una API Key Groq (inizia con gsk_...).');
+        return;
+      }
+      if (!key.startsWith('gsk_')) {
+        setTestBadge('groqTestResult', false, 'Attenzione: una chiave Groq Console inizia con "gsk_...".');
+        return;
+      }
+      setTestBadge('groqTestResult', true, 'Verifica modelli e connessione in corso...');
+      try {
+        await callGroqApi(key, 'auto', 'Rispondi solo OK', 0.2);
+        setTestBadge('groqTestResult', true, 'API Groq funzionante! Premi Salva impostazioni.');
+      } catch (e) {
+        setTestBadge('groqTestResult', false, `Errore Groq: ${e.message}`);
+      }
+    });
+
+    document.getElementById('testJsonbinBtn').addEventListener('click', async () => {
+      const binId = document.getElementById('jsonbinIdInput').value.trim();
+      const key = document.getElementById('jsonbinKeyInput').value.trim();
+      if (!binId || !key) {
+        setTestBadge('jsonbinTestResult', false, 'Inserisci sia Bin ID che X-Master-Key.');
+        return;
+      }
+      setTestBadge('jsonbinTestResult', true, 'Verifica Bin in corso...');
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`, {
+          headers: { 'X-Master-Key': key }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setTestBadge('jsonbinTestResult', true, 'Bin raggiungibile e chiave valida!');
+      } catch (e) {
+        setTestBadge('jsonbinTestResult', false, `Errore Bin (${e.message}). Controlla ID e Master Key.`);
+      }
+    });
+
+    function renderProfileBar() {
+      const bar = document.getElementById('profileBar');
+      bar.innerHTML = '';
+      const activeId = getCurrentProfile().id;
+
+      appData.profiles.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `profile-btn ${p.id === activeId ? 'active' : ''}`;
+        btn.dataset.profileId = p.id;
+        const syncIcon = p.sharedWithPartner ? 'cloud_done' : 'lock';
+        btn.innerHTML = `
+          <span class="material-symbols-rounded">${escapeHtml(p.icon || 'person')}</span>
+          <span>${escapeHtml(p.name)}</span>
+          <span class="material-symbols-rounded sync-mini" title="${p.sharedWithPartner ? 'Sincronizzato su JSONBin' : 'Privato su questo dispositivo'}">${syncIcon}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (appData.activeProfileId !== p.id) {
+            appData.activeProfileId = p.id;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            clearAiSessionState();
+            renderProfile();
+          }
+        });
+        bar.appendChild(btn);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'add-profile-btn';
+      addBtn.id = 'openAddPersonBtn';
+      addBtn.title = 'Aggiungi persona';
+      addBtn.setAttribute('aria-label', 'Aggiungi persona');
+      addBtn.innerHTML = `<span class="material-symbols-rounded">add</span>`;
+      addBtn.addEventListener('click', () => openPersonModal(null));
+      bar.appendChild(addBtn);
+    }
+
+    function clearAiSessionState() {
+      document.getElementById('aiResultsContainer').innerHTML = '';
+      document.getElementById('aiMoreActionsRow').style.display = 'none';
+      sessionProposedTitles = [];
+      batchCounter = 0;
+    }
+
+    function renderProfile() {
+      const p = getCurrentProfile();
+      applySkin(appSettings.skin);
+      renderProfileBar();
+
+      const ageText = computeAgeFromDate(p.birthDate);
+      document.getElementById('headerSubtitle').textContent = ageText
+        ? `Profilo attivo: ${p.name} (${ageText})`
+        : `Profilo attivo: ${p.name}`;
+
+      document.getElementById('aiContextInfo').textContent = ageText
+        ? `Analizza personalità, fase (${ageText}), wish list, oggetti già posseduti e storico regali per ${p.name}.`
+        : `Analizza personalità, wish list, oggetti già posseduti e storico regali per ${p.name}.`;
+
+      document.getElementById('personalityTitle').textContent = `Personalità & Stile di ${p.name}`;
+      document.getElementById('personalityModeBadge').textContent = ageText
+        ? `Dinamico • ${ageText}`
+        : (p.sharedWithPartner ? 'Condiviso ☁️' : 'Privato 🔒');
+
+      const syncPill = document.getElementById('toggleProfileShareBtn');
+      const syncIcon = document.getElementById('profileSyncIcon');
+      const syncLabel = document.getElementById('profileSyncLabel');
+      syncPill.classList.toggle('shared', Boolean(p.sharedWithPartner));
+      syncIcon.textContent = p.sharedWithPartner ? 'cloud_done' : 'lock';
+      syncLabel.textContent = p.sharedWithPartner
+        ? 'Condiviso (JSONBin)'
+        : 'Privato (solo dispositivo)';
+
+      const ageBox = document.getElementById('ageInfoBox');
+      const evoField = document.getElementById('evolutionField');
+      if (ageText) {
+        ageBox.style.display = 'block';
+        evoField.style.display = 'flex';
+        document.getElementById('computedAgeText').textContent = `Età calcolata oggi: ${ageText}`;
+        document.getElementById('birthDateSub').textContent = `Nato/a il ${formatDateIt(p.birthDate)} • L'agente adatta i consigli alla fase attuale.`;
+        document.getElementById('evolutionPhase').value = p.evolution || '';
+      } else {
+        ageBox.style.display = 'none';
+        evoField.style.display = p.evolution ? 'flex' : 'none';
+        if (p.evolution) document.getElementById('evolutionPhase').value = p.evolution;
+      }
+      document.getElementById('personalityTraits').value = p.traits || '';
+
+      const immList = document.getElementById('imminentiList');
+      immList.innerHTML = '';
+      document.getElementById('imminentiCount').textContent = p.imminenti.length;
+      p.imminenti.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'item-row';
+        div.innerHTML = `
+          <div class="item-main">
+            <div class="item-title">${escapeHtml(item.gift)}</div>
+            <div class="item-sub">${escapeHtml(item.occasion || '')} • ${item.price || 0} €${item.note ? ' • ' + escapeHtml(item.note) : ''}</div>
+          </div>
+          <div class="item-actions">
+            <button class="mini-icon-btn" title="Regalo fatto" onclick="markImminenteDone(${item.id})">
+              <span class="material-symbols-rounded">check</span>
+            </button>
+            <button class="mini-icon-btn" title="Elimina" onclick="deleteItem('imminenti', ${item.id})">
+              <span class="material-symbols-rounded">delete</span>
+            </button>
+          </div>
+        `;
+        immList.appendChild(div);
+      });
+
+      const wishesList = document.getElementById('wishesList');
+      wishesList.innerHTML = '';
+      document.getElementById('wishesCount').textContent = p.wishes.length;
+      p.wishes.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'item-row';
+        div.innerHTML = `
+          <div class="item-main">
+            <div class="item-title">${escapeHtml(item.title)}</div>
+            ${item.note ? `<div class="item-sub">${escapeHtml(item.note)}</div>` : ''}
+          </div>
+          <div class="item-actions">
+            <button class="mini-icon-btn" title="Sposta in Regali Imminenti" onclick="moveWishToImminenti(${item.id})">
+              <span class="material-symbols-rounded">event_upcoming</span>
+            </button>
+            <button class="mini-icon-btn" title="Elimina" onclick="deleteItem('wishes', ${item.id})">
+              <span class="material-symbols-rounded">delete</span>
+            </button>
+          </div>
+        `;
+        wishesList.appendChild(div);
+      });
+
+      const ownedList = document.getElementById('ownedList');
+      ownedList.innerHTML = '';
+      document.getElementById('ownedCount').textContent = p.owned.length;
+      p.owned.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'item-row';
+        div.innerHTML = `
+          <div class="item-main">
+            <div class="item-title">${escapeHtml(item.title)}</div>
+            ${item.category ? `<div class="item-sub">${escapeHtml(item.category)}</div>` : ''}
+          </div>
+          <div class="item-actions">
+            <button class="mini-icon-btn" title="Elimina" onclick="deleteItem('owned', ${item.id})">
+              <span class="material-symbols-rounded">delete</span>
+            </button>
+          </div>
+        `;
+        ownedList.appendChild(div);
+      });
+
+      const historyList = document.getElementById('historyList');
+      historyList.innerHTML = '';
+      let total = 0;
+      p.history.forEach(item => {
+        total += Number(item.price) || 0;
+        const div = document.createElement('div');
+        div.className = 'item-row';
+        div.innerHTML = `
+          <div class="item-main">
+            <div class="item-title">${escapeHtml(item.gift)}</div>
+            <div class="item-sub">${escapeHtml(item.occasion)} • ${item.price} € • ${escapeHtml(item.rating)}</div>
+          </div>
+          <div class="item-actions">
+            <button class="mini-icon-btn" title="Elimina" onclick="deleteItem('history', ${item.id})">
+              <span class="material-symbols-rounded">delete</span>
+            </button>
+          </div>
+        `;
+        historyList.appendChild(div);
+      });
+      document.getElementById('historyTotalBadge').textContent = `Totale: ${total} €`;
+
+      updateEngineBadge();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    const personModal = document.getElementById('personModal');
+
+    function openPersonModal(profileObj = null) {
+      editingPersonId = profileObj ? profileObj.id : null;
+      document.getElementById('personModalTitle').textContent = profileObj
+        ? `Modifica ${profileObj.name}`
+        : 'Aggiungi nuova persona';
+      document.getElementById('personNameInput').value = profileObj ? profileObj.name : '';
+      document.getElementById('personIconSelect').value = profileObj ? (profileObj.icon || 'person') : 'person';
+      document.getElementById('personAccentSelect').value = profileObj ? (profileObj.accent || 'rose') : 'rose';
+      document.getElementById('personBirthInput').value = profileObj ? (profileObj.birthDate || '') : '';
+      document.getElementById('personTraitsInput').value = profileObj ? (profileObj.traits || '') : '';
+      document.getElementById('personSharedToggle').checked = profileObj ? Boolean(profileObj.sharedWithPartner) : true;
+
+      const delBtn = document.getElementById('deletePersonBtn');
+      delBtn.style.display = (profileObj && appData.profiles.length > 1) ? 'inline-flex' : 'none';
+
+      personModal.classList.add('open');
+      setTimeout(() => document.getElementById('personNameInput').focus(), 50);
+    }
+
+    document.getElementById('editCurrentProfileBtn').addEventListener('click', () => {
+      openPersonModal(getCurrentProfile());
+    });
+
+    document.getElementById('closePersonModalBtn').addEventListener('click', () => {
+      personModal.classList.remove('open');
+    });
+
+    document.getElementById('savePersonBtn').addEventListener('click', () => {
+      const name = document.getElementById('personNameInput').value.trim();
+      if (!name) {
+        showToast('Inserisci un nome');
+        return;
+      }
+      const icon = document.getElementById('personIconSelect').value;
+      const accent = document.getElementById('personAccentSelect').value;
+      const birthDate = document.getElementById('personBirthInput').value;
+      const traits = document.getElementById('personTraitsInput').value.trim();
+      const sharedWithPartner = document.getElementById('personSharedToggle').checked;
+
+      if (editingPersonId) {
+        const target = appData.profiles.find(p => p.id === editingPersonId);
+        if (target) {
+          target.name = name;
+          target.icon = icon;
+          target.accent = accent;
+          target.birthDate = birthDate;
+          target.traits = traits;
+          target.sharedWithPartner = sharedWithPartner;
+          target.updatedAt = new Date().toISOString();
+        }
+        saveData(false);
+        renderProfile();
+        maybeAutoSync(target);
+        showToast('Persona aggiornata!');
+      } else {
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'persona';
+        const uniqueId = `${slug}_${Date.now().toString(36)}`;
+        const created = makeProfile({
+          id: uniqueId,
+          name,
+          icon,
+          accent,
+          birthDate,
+          sharedWithPartner,
+          traits: traits || `Profilo dedicato a ${name}.`
+        });
+        appData.profiles.push(created);
+        appData.activeProfileId = created.id;
+        saveData(false);
+        clearAiSessionState();
+        renderProfile();
+        maybeAutoSync(created);
+        showToast(`${name} aggiunto/a!`);
+      }
+
+      personModal.classList.remove('open');
+    });
+
+    document.getElementById('deletePersonBtn').addEventListener('click', () => {
+      if (!editingPersonId || appData.profiles.length <= 1) return;
+      const idx = appData.profiles.findIndex(p => p.id === editingPersonId);
+      if (idx === -1) return;
+      const removed = appData.profiles[idx];
+      appData.profiles.splice(idx, 1);
+      if (appData.activeProfileId === removed.id) {
+        appData.activeProfileId = appData.profiles[0].id;
+      }
+      saveData(false);
+      clearAiSessionState();
+      renderProfile();
+      personModal.classList.remove('open');
+      if (removed.sharedWithPartner) {
+        syncWithJsonBin({ pullFirst: false, pushAfter: true, silent: true });
+      }
+      showToast(`${removed.name} rimosso/a`);
+    });
+
+    document.getElementById('toggleProfileShareBtn').addEventListener('click', () => {
+      const p = getCurrentProfile();
+      p.sharedWithPartner = !p.sharedWithPartner;
+      p.updatedAt = new Date().toISOString();
+      saveData(false);
+      renderProfile();
+      if (p.sharedWithPartner) {
+        syncWithJsonBin({ pullFirst: true, pushAfter: true, silent: false });
+      } else {
+        showToast(`${p.name} ora è privato su questo dispositivo`);
+      }
+    });
+
+    document.getElementById('quickSyncBtn').addEventListener('click', () => {
+      syncWithJsonBin({ pullFirst: true, pushAfter: true, silent: false });
+    });
+
+    window.deleteItem = function(section, id) {
+      const p = getCurrentProfile();
+      p[section] = p[section].filter(x => x.id !== id);
+      saveData(true);
+      renderProfile();
+      maybeAutoSync(p);
+      showToast('Elemento rimosso');
+    };
+
+    window.moveWishToImminenti = function(id) {
+      const p = getCurrentProfile();
+      const wish = p.wishes.find(x => x.id === id);
+      if (!wish) return;
+      p.wishes = p.wishes.filter(x => x.id !== id);
+      p.imminenti.unshift({
+        id: Date.now(),
+        gift: wish.title,
+        occasion: document.getElementById('aiOccasion').value || 'Prossima festività',
+        price: Number(document.getElementById('aiBudget').value) || 0,
+        note: wish.note || 'Spostato da Wish List'
+      });
+      saveData(true);
+      renderProfile();
+      maybeAutoSync(p);
+      showToast('Spostato in Regali Imminenti!');
+    };
+
+    window.markImminenteDone = function(id) {
+      const p = getCurrentProfile();
+      const target = p.imminenti.find(x => x.id === id);
+      if (!target) return;
+      p.imminenti = p.imminenti.filter(x => x.id !== id);
+      p.history.unshift({
+        id: Date.now(),
+        gift: target.gift,
+        occasion: target.occasion || 'Occasione',
+        price: Number(target.price) || 0,
+        rating: 'Adorato ★★★★★'
+      });
+      p.owned.unshift({
+        id: Date.now() + 1,
+        title: target.gift,
+        category: target.occasion || 'Regalo fatto'
+      });
+      saveData(true);
+      renderProfile();
+      maybeAutoSync(p);
+      showToast('Regalo completato e salvato nello Storico!');
+    };
+
+    window.moveIdeaToImminenti = function(title, price) {
+      const p = getCurrentProfile();
+      const occasion = document.getElementById('aiOccasion').value || 'Prossima festività';
+      p.imminenti.unshift({
+        id: Date.now(),
+        gift: title,
+        occasion,
+        price: Number(price) || 0,
+        note: 'Proposta da Regalo Perfetto'
+      });
+      saveData(true);
+      renderProfile();
+      maybeAutoSync(p);
+      showToast('Aggiunto ai Regali Imminenti!');
+    };
+
+    window.keepIdeaInWishlist = function(title) {
+      const p = getCurrentProfile();
+      p.wishes.unshift({
+        id: Date.now(),
+        title,
+        note: 'Idea futura da Wish List'
+      });
+      saveData(true);
+      renderProfile();
+      maybeAutoSync(p);
+      showToast('Salvato nella Wish List!');
+    };
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.getElementById('savePersonalityBtn').addEventListener('click', () => {
+      const p = getCurrentProfile();
+      p.traits = document.getElementById('personalityTraits').value.trim();
+      const evoEl = document.getElementById('evolutionPhase');
+      if (evoEl && evoEl.value.trim()) {
+        p.evolution = evoEl.value.trim();
+      }
+      saveData(true);
+      maybeAutoSync(p);
+      showToast('Profilo salvato!');
+    });
+
+    document.getElementById('addWishBtn').addEventListener('click', () => {
+      const p = getCurrentProfile();
+      const title = document.getElementById('newWishTitle').value.trim();
+      const note = document.getElementById('newWishNote').value.trim();
+      if (!title) return;
+      p.wishes.unshift({ id: Date.now(), title, note });
+      document.getElementById('newWishTitle').value = '';
+      document.getElementById('newWishNote').value = '';
+      saveData(true);
+      renderProfile();
+      maybeAutoSync(p);
+      showToast('Aggiunto alla Wish List!');
+    });
+
+    document.getElementById('addImmBtn').addEventListener('click', () => {
+      const p = getCurrentProfile();
+      const gift = document.getElementById('newImmGift').value.trim();
+      const occasion = document.getElementById('newImmOccasion').value.trim() || 'Prossima festività';
+      const price = Number(document.getElementById('newImmPrice').value) || 0;
+      const note = document.getElementById('newImmNote').value.trim();
+      if (!gift) return;
+      p.imminenti.unshift({ id: Date.now(), gift, occasion, price, note });
+      document.getElementById('newImmGift').value = '';
+      document.getElementById('newImmOccasion').value = '';
+      document.getElementById('newImmPrice').value = '';
+      document.getElementById('newImmNote').value = '';
+      saveData(true);
+      renderProfile();
+      maybeAutoSync(p);
+      showToast('Aggiunto a Imminenti!');
+    });
+
+    document.getElementById('addOwnedBtn').addEventListener('click', () => {
+      const p = getCurrentProfile();
+      const title = document.getElementById('newOwnedTitle').value.trim();
+      const category = document.getElementById('newOwnedCategory').value.trim();
+      if (!title) return;
+      p.owned.unshift({ id: Date.now(), title, category });
+      document.getElementById('newOwnedTitle').value = '';
+      document.getElementById('newOwnedCategory').value = '';
+      saveData(true);
+      renderProfile();
+      maybeAutoSync(p);
+      showToast('Aggiunto ai posseduti');
+    });
+
+    document.getElementById('addHistoryBtn').addEventListener('click', () => {
+      const p = getCurrentProfile();
+      const gift = document.getElementById('newHistGift').value.trim();
+      const occasion = document.getElementById('newHistOccasion').value.trim() || 'Regalo';
+      const price = Number(document.getElementById('newHistPrice').value) || 0;
+      const rating = document.getElementById('newHistRating').value;
+      if (!gift) return;
+      p.history.unshift({ id: Date.now(), gift, occasion, price, rating });
+      document.getElementById('newHistGift').value = '';
+      document.getElementById('newHistOccasion').value = '';
+      document.getElementById('newHistPrice').value = '';
+      saveData(true);
+      renderProfile();
+      maybeAutoSync(p);
+      showToast('Regalo salvato nello storico');
+    });
+
+    const settingsModal = document.getElementById('settingsModal');
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      document.getElementById('aiProviderSelect').value = appSettings.aiProvider;
+      document.getElementById('geminiKeyInput').value = appSettings.geminiKey;
+      document.getElementById('groqKeyInput').value = appSettings.groqKey;
+      document.getElementById('jsonbinIdInput').value = appSettings.jsonbinId || '';
+      document.getElementById('jsonbinKeyInput').value = appSettings.jsonbinKey || '';
+      document.querySelectorAll('.test-result').forEach(el => { el.className = 'test-result'; el.textContent = ''; });
+      applySkin(appSettings.skin);
+      settingsModal.classList.add('open');
+    });
+
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
+    document.querySelectorAll('.skin-option').forEach(btn => {
+      btn.addEventListener('click', () => { appSettings.skin = btn.dataset.skin; applySkin(appSettings.skin); });
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      appSettings.aiProvider = document.getElementById('aiProviderSelect').value;
+      appSettings.geminiKey = document.getElementById('geminiKeyInput').value.trim();
+      appSettings.groqKey = document.getElementById('groqKeyInput').value.trim();
+      appSettings.jsonbinId = document.getElementById('jsonbinIdInput').value.trim();
+      appSettings.jsonbinKey = document.getElementById('jsonbinKeyInput').value.trim();
+      saveSettings();
+      updateEngineBadge();
+      settingsModal.classList.remove('open');
+      showToast('Impostazioni salvate!');
+    });
+
+    document.getElementById('syncNowBtn').addEventListener('click', () => {
+      appSettings.jsonbinId = document.getElementById('jsonbinIdInput').value.trim();
+      appSettings.jsonbinKey = document.getElementById('jsonbinKeyInput').value.trim();
+      saveSettings();
+      syncWithJsonBin({ pullFirst: true, pushAfter: true, silent: false });
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `regalo-perfetto-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+            appData = parsed;
+            saveData(false);
+            renderProfile();
+            showToast('Backup ripristinato!');
+          } else if (parsed.giulia && parsed.emily) {
+            const migrated = createDefaultMultiData();
+            migrated.profiles[0] = { ...migrated.profiles[0], ...parsed.giulia, id: 'giulia', name: 'Giulia' };
+            migrated.profiles[1] = { ...migrated.profiles[1], ...parsed.emily, id: 'emily', name: 'Emily' };
+            appData = migrated;
+            saveData(false);
+            renderProfile();
+            showToast('Backup ripristinato e migrato!');
+          } else {
+            showToast('Formato backup non riconosciuto');
+          }
+        } catch { showToast('File JSON non valido'); }
+      };
+      reader.readAsText(file);
+    });
+
+    function buildPrompt(excludedTitles = []) {
+      const p = getCurrentProfile();
+      const ageText = computeAgeFromDate(p.birthDate);
+      const occasion = document.getElementById('aiOccasion').value;
+      const budget = document.getElementById('aiBudget').value;
+      const timing = document.getElementById('aiTiming').value;
+      const extra = document.getElementById('aiNote').value.trim();
+      const avoided = [...(p.history || []).map(h => h.gift), ...excludedTitles].filter(Boolean);
+
+      return `Sei l'agente IA "Regalo Perfetto". Suggerisci esattamente 4 NUOVE idee regalo (diverse dalle precedenti) mirate SOLO per ${p.name}${ageText ? ` (età attuale: ${ageText})` : ''}.
+Occasione: ${occasion} | Budget massimo: ${budget} € | Tempistica: ${timing} | Vincolo extra: ${extra || 'Nessuno'} | Batch #${batchCounter}
+Personalità: ${p.traits || 'Non specificata'}
+${p.evolution ? `Fase / note evolutive: ${p.evolution}` : ''}
+Wish List attuale: ${(p.wishes || []).map(w => w.title).join(', ') || 'Nessuna'}
+Già posseduto (evita doppioni): ${(p.owned || []).map(o => o.title).join(', ') || 'Nessuno'}
+Già fatto o già proposto in questa sessione (NON riproporre): ${avoided.join(', ') || 'Nessuno'}
+
+Rispondi SOLO con un array JSON valido di 4 oggetti:
+[{"title": "...", "price": 35, "reason": "..."}]`;
+    }
+
+    function generateLocalSmartIdeas(excludedTitles = []) {
+      const p = getCurrentProfile();
+      const ageText = computeAgeFromDate(p.birthDate);
+      const budget = Number(document.getElementById('aiBudget').value) || 50;
+      const occasion = document.getElementById('aiOccasion').value;
+
+      const genericPool = [
+        { title: `Selezione gourmet o infusi artigianali per ${p.name}`, price: Math.min(budget, 28), reason: `Un pensiero curato per ${occasion}, facile da apprezzare e senza ingombro.` },
+        { title: `Oggetto artigianale o d'arredo su misura per ${p.name}`, price: Math.min(budget, 38), reason: "Valore affettivo e cura dei dettagli in linea con il profilo." },
+        { title: `Esperienza condivisa o pausa dedicata (${occasion})`, price: budget, reason: "Crea un ricordo concreto senza aggiungere doppioni all'inventario." },
+        { title: `Libro illustrato o manuale legato alle sue passioni`, price: Math.min(budget, 25), reason: "Stimola interessi e momenti di relax." },
+        { title: `Accessorio pratico di qualità per la quotidianità`, price: Math.min(budget, 32), reason: "Utile e ben calibrato sul budget impostato." },
+        { title: `Cofanetto degustazione o kit creativo tematico`, price: Math.min(budget, 30), reason: "Permette di provare qualcosa di nuovo senza impegnare troppo spazio." }
+      ];
+
+      const childPool = [
+        { title: `Albo illustrato con storie di avventura e animali`, price: Math.min(budget, 20), reason: `Adatto ${ageText ? `a ${ageText}` : 'alla fase di crescita'}, ottimo per la lettura serale.` },
+        { title: `Set di gioco simbolico o costruzione accessibile`, price: Math.min(budget, 35), reason: "Stimola immaginazione, linguaggio e gioco autonomo." },
+        { title: `Accessorio da uscita o esplorazione all'aria aperta`, price: Math.min(budget, 26), reason: "Ideale per accompagnare movimento e scoperte." },
+        { title: `Attività creativa manuale (timbri, adesivi o colori lavabili)`, price: Math.min(budget, 22), reason: "Favorisce motricità fine e creatività." }
+      ];
+
+      const sourcePool = ageText ? [...childPool, ...genericPool] : [...genericPool, ...childPool];
+      const lowerExcluded = new Set(excludedTitles.map(t => t.toLowerCase()));
+      let filtered = sourcePool.filter(item => !lowerExcluded.has(item.title.toLowerCase()));
+      if (filtered.length < 4) filtered = [...sourcePool];
+      return [...filtered].sort(() => Math.random() - 0.5).slice(0, 4);
+    }
+
+    async function runAiGeneration(mode = 'fresh') {
+      const mainBtn = document.getElementById('generateIdeasBtn');
+      const randBtn = document.getElementById('randomizeIdeasBtn');
+      const moreBtn = document.getElementById('generateMoreIdeasBtn');
+      const container = document.getElementById('aiResultsContainer');
+      const moreRow = document.getElementById('aiMoreActionsRow');
+      const badge = document.getElementById('activeEngineBadge');
+
+      if (mode === 'fresh') {
+        sessionProposedTitles = [];
+        batchCounter = 1;
+      } else if (mode === 'randomize') {
+        batchCounter += Math.floor(Math.random() * 50) + 10;
+      } else {
+        batchCounter += 1;
+      }
+
+      const activeBtn = mode === 'randomize' ? randBtn : (mode === 'append' ? moreBtn : mainBtn);
+      const origHtml = activeBtn.innerHTML;
+      mainBtn.disabled = true;
+      if (randBtn) randBtn.disabled = true;
+      if (moreBtn) moreBtn.disabled = true;
+      activeBtn.innerHTML = `<span class="spinner"></span><span>Genero...</span>`;
+
+      const excludeList = mode === 'randomize' ? [] : sessionProposedTitles;
+      let ideas = [];
+      const prompt = buildPrompt(excludeList);
+      const temp = mode === 'randomize' ? 1.0 : 0.85;
+
+      try {
+        if (appSettings.aiProvider === 'gemini' && appSettings.geminiKey) {
+          const out = await callGeminiApi(appSettings.geminiKey, appSettings.geminiModel, prompt, temp, true);
+          const raw = out.text.replace(/```json|```/g, '').trim();
+          const m = raw.match(/\[[\s\S]*\]/);
+          ideas = JSON.parse(m ? m[0] : raw);
+          badge.textContent = 'Google Gemini';
+        } else if (appSettings.aiProvider === 'groq' && appSettings.groqKey) {
+          const out = await callGroqApi(appSettings.groqKey, appSettings.groqModel, prompt, temp);
+          const raw = out.text.replace(/```json|```/g, '').trim();
+          const m = raw.match(/\[[\s\S]*\]/);
+          ideas = JSON.parse(m ? m[0] : raw);
+          badge.textContent = 'Groq';
+        } else {
+          await new Promise(r => setTimeout(r, 350));
+          ideas = generateLocalSmartIdeas(excludeList);
+          badge.textContent = 'Motore Smart Locale';
+        }
+      } catch (err) {
+        showToast(`API errore (${err.message}) → uso locale`);
+        badge.textContent = 'Fallback Locale (Errore API)';
+        ideas = generateLocalSmartIdeas(excludeList);
+      }
+
+      if (mode !== 'append') {
+        container.innerHTML = '';
+        sessionProposedTitles = [];
+      }
+
+      ideas.forEach(idea => {
+        if (!idea || !idea.title) return;
+        const rawTitle = String(idea.title).trim();
+        const rawReason = String(idea.reason || '').trim();
+        const price = Number(idea.price) || 0;
+        sessionProposedTitles.push(rawTitle);
+
+        const card = document.createElement('div');
+        card.className = 'ai-card';
+
+        const topDiv = document.createElement('div');
+        topDiv.className = 'ai-top';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'item-title';
+        titleEl.textContent = rawTitle;
+
+        const priceEl = document.createElement('div');
+        priceEl.className = 'ai-price';
+        priceEl.textContent = `~ ${price} €`;
+
+        topDiv.appendChild(titleEl);
+        topDiv.appendChild(priceEl);
+
+        const reasonEl = document.createElement('div');
+        reasonEl.className = 'ai-reason';
+        reasonEl.textContent = rawReason;
+
+        const actionsDiv = document.createElement('div');
+        actionsDiv.style.cssText = 'display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:4px;';
+
+        const wishBtn = document.createElement('button');
+        wishBtn.type = 'button';
+        wishBtn.className = 'btn btn-outline btn-sm';
+        wishBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">bookmark_add</span><span>In Wish List</span>`;
+        wishBtn.addEventListener('click', () => {
+          window.keepIdeaInWishlist(rawTitle);
+          wishBtn.disabled = true;
+          wishBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">check</span><span>Salvato in Wish List</span>`;
+        });
+
+        const immBtn = document.createElement('button');
+        immBtn.type = 'button';
+        immBtn.className = 'btn btn-primary btn-sm';
+        immBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">event_upcoming</span><span>Imminente & Watch</span>`;
+        immBtn.addEventListener('click', () => {
+          window.moveIdeaToImminenti(rawTitle, price);
+          immBtn.disabled = true;
+          immBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">check</span><span>Aggiunto a Imminenti</span>`;
+        });
+
+        actionsDiv.appendChild(wishBtn);
+        actionsDiv.appendChild(immBtn);
+
+        card.appendChild(topDiv);
+        card.appendChild(reasonEl);
+        card.appendChild(actionsDiv);
+        container.appendChild(card);
+      });
+
+      if (ideas.length > 0 && moreRow) {
+        moreRow.style.display = 'flex';
+      }
+
+      mainBtn.disabled = false;
+      if (randBtn) randBtn.disabled = false;
+      if (moreBtn) moreBtn.disabled = false;
+      activeBtn.innerHTML = origHtml;
+    }
+
+    document.getElementById('generateIdeasBtn').addEventListener('click', () => runAiGeneration('fresh'));
+    document.getElementById('randomizeIdeasBtn').addEventListener('click', () => runAiGeneration('randomize'));
+    document.getElementById('generateMoreIdeasBtn').addEventListener('click', () => runAiGeneration('append'));
+    document.getElementById('clearAiIdeasBtn').addEventListener('click', () => {
+      clearAiSessionState();
+    });
+
+    renderProfile();
+    if (appSettings.jsonbinId && appSettings.jsonbinKey) {
+      syncWithJsonBin({ pullFirst: true, pushAfter: false, silent: true });
+    }
+  </script>
+</body>
+</html>
+<script>
+  (function () {
+    const EXPECTED_SHA256 = "280734ab2a2361bbc34003c55e1bfcdf8f1f84a8b1022df409b14410b6fb8e82";
+    const SESSION_KEY = "rp_webapp_unlocked_v1";
+
+    const overlay = document.getElementById("lockScreen");
+    const input = document.getElementById("lockPassInput");
+    const btn = document.getElementById("lockUnlockBtn");
+    const errMsg = document.getElementById("lockErrorMsg");
+
+    if (!overlay || !input || !btn || !errMsg) return;
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function unlock(persist = true) {
+      if (persist) {
+        sessionStorage.setItem(SESSION_KEY, "1");
+      }
+      overlay.style.display = "none";
+      input.value = "";
+      errMsg.textContent = "";
+    }
+
+    function lock() {
+      sessionStorage.removeItem(SESSION_KEY);
+      input.value = "";
+      errMsg.textContent = "";
+      overlay.style.display = "flex";
+      setTimeout(() => input.focus(), 50);
+    }
+
+    window.lockGiftWebApp = lock;
+
+    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      unlock(false);
+      return;
+    }
+
+    setTimeout(() => input.focus(), 80);
+
+    async function attemptUnlock() {
+      const val = input.value;
+      if (!val) {
+        errMsg.textContent = "Inserisci la password";
+        return;
+      }
+      if (EXPECTED_SHA256 === "SOSTITUISCI_CON_HASH_SHA256") {
+        errMsg.textContent = "Imposta prima l'hash SHA-256 nel codice";
+        return;
+      }
+      const digest = await sha256Hex(val);
+      if (digest === EXPECTED_SHA256.toLowerCase()) {
+        unlock(true);
+      } else {
+        errMsg.textContent = "Password errata";
+        input.select();
+      }
+    }
+
+    btn.addEventListener("click", attemptUnlock);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") attemptUnlock();
+    });
+  })();
+</script>
