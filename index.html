@@ -1356,6 +1356,15 @@
         return false;
       }
       try {
+        const getWatchRes = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(watchBinId)}/latest`, {
+          headers: { 'X-Master-Key': watchKey }
+        });
+        if (getWatchRes.ok) {
+          const watchJson = await getWatchRes.json();
+          if (mergeCompletedFromWatch(watchJson?.record)) {
+            renderProfile();
+          }
+        }
         const putRes = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(watchBinId)}`, {
           method: 'PUT',
           headers: {
@@ -1373,6 +1382,50 @@
       }
     }
 
+    
+    function mergeCompletedFromWatch(remoteRecord) {
+      const completedList = Array.isArray(remoteRecord?.completedFromWatch) ? remoteRecord.completedFromWatch : [];
+      if (!completedList.length) return false;
+      let changed = false;
+      completedList.forEach(entry => {
+        if (!entry || !entry.title) return;
+        const prof = appData.profiles.find(p => p.id === entry.profileId) || appData.profiles[0];
+        if (!prof) return;
+        prof.imminenti = prof.imminenti || [];
+        prof.wishes = prof.wishes || [];
+        prof.history = prof.history || [];
+        prof.owned = prof.owned || [];
+
+        const titleLower = String(entry.title).trim().toLowerCase();
+        const beforeImm = prof.imminenti.length;
+        const beforeWish = prof.wishes.length;
+        prof.imminenti = prof.imminenti.filter(i => (i.gift || i.title || '').trim().toLowerCase() !== titleLower);
+        prof.wishes = prof.wishes.filter(w => (w.title || '').trim().toLowerCase() !== titleLower);
+
+        const alreadyInHistory = prof.history.some(h => (h.gift || '').trim().toLowerCase() === titleLower);
+        if (!alreadyInHistory) {
+          prof.history.unshift({
+            id: Date.now() + Math.floor(Math.random() * 1000),
+            gift: entry.title,
+            occasion: entry.occasion || 'Completato su Watch',
+            price: Number(entry.price) || 0,
+            rating: 'Adorato ★★★★★'
+          });
+          prof.owned.unshift({
+            id: Date.now() + Math.floor(Math.random() * 1000) + 1,
+            title: entry.title,
+            category: entry.occasion || 'Watch'
+          });
+          changed = true;
+        } else if (beforeImm !== prof.imminenti.length || beforeWish !== prof.wishes.length) {
+          changed = true;
+        }
+        if (changed) prof.updatedAt = new Date().toISOString();
+      });
+      if (changed) saveData(false);
+      return changed;
+    }
+    
     function mergeRemoteSharedProfiles(remoteRecord) {
       const remoteList = Array.isArray(remoteRecord?.sharedProfiles) ? remoteRecord.sharedProfiles : [];
       if (!remoteList.length) return false;
@@ -1707,7 +1760,54 @@
           <span>${escapeHtml(p.name)}</span>
           <span class="material-symbols-rounded sync-mini" title="${p.sharedWithPartner ? 'Sincronizzato su JSONBin' : 'Privato su questo dispositivo'}">${syncIcon}</span>
         `;
+        let longPressTimer = null;
+        let longPressTriggered = false;
+
+        const moveProfileBy = (delta) => {
+          const currentIdx = appData.profiles.findIndex(x => x.id === p.id);
+          const targetIdx = currentIdx + delta;
+          if (currentIdx === -1 || targetIdx < 0 || targetIdx >= appData.profiles.length) return;
+          const [moved] = appData.profiles.splice(currentIdx, 1);
+          appData.profiles.splice(targetIdx, 0, moved);
+          saveData(false);
+          renderProfile();
+          maybeAutoSync(moved);
+          showToast(`Ordine aggiornato: ${moved.name}`);
+        };
+
+        const startLongPress = (e) => {
+          longPressTriggered = false;
+          longPressTimer = setTimeout(() => {
+            longPressTriggered = true;
+            const idx = appData.profiles.findIndex(x => x.id === p.id);
+            if (idx > 0) {
+              moveProfileBy(-1);
+            } else if (idx === 0 && appData.profiles.length > 1) {
+              moveProfileBy(1);
+            }
+          }, 420);
+        };
+
+        const cancelLongPress = () => {
+          if (longPressTimer) {
+            clearTimeout(longPressTimer);
+            longPressTimer = null;
+          }
+        };
+
+        btn.addEventListener('pointerdown', startLongPress);
+        btn.addEventListener('pointerup', cancelLongPress);
+        btn.addEventListener('pointerleave', cancelLongPress);
+        btn.addEventListener('pointercancel', cancelLongPress);
+        btn.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+        });
+
         btn.addEventListener('click', () => {
+          if (longPressTriggered) {
+            longPressTriggered = false;
+            return;
+          }
           if (appData.activeProfileId !== p.id) {
             appData.activeProfileId = p.id;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
